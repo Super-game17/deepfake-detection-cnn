@@ -1,0 +1,111 @@
+{
+  "checkpoint": "models/deepfake_detector_v8.pth",
+  "sha256": "02e119da6a7cde2d811296c4110d207f34a005963d9b974fd3407cb2a497848b",
+  "model_name": "convnext_tiny",
+  "experiment": "exp_v8_final",
+  "promoted_at": "2026-12-20T22:08:14.637233+00:00",
+  "decision_thresholds": {
+    "low": 0.1134,
+    "high": 0.6247,
+    "target_precision": 0.9,
+    "met": {
+      "low": true,
+      "high": true
+    },
+    "rule": "widest per-dataset bounds; each dataset reaches the target on each side (class-balanced prior)",
+    "per_dataset": {
+      "celeb_df": {
+        "low": 0.4086,
+        "high": 0.6247,
+        "target_precision": 0.9,
+        "low_precision": 0.9610866372980911,
+        "high_precision": 0.9068441064638783,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 296,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "deepguard_inswapper": {
+        "low": 0.2633,
+        "high": 0.5826,
+        "target_precision": 0.9,
+        "low_precision": 0.9883365585842753,
+        "high_precision": 0.9969615696477737,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 674,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "faceforensics": {
+        "low": 0.1134,
+        "high": 0.5074,
+        "target_precision": 0.9,
+        "low_precision": 0.9003910874517265,
+        "high_precision": 0.9760093847056222,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 743,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      }
+    }
+  },
+  "video_decision_thresholds": {
+    "low": 0.2633,
+    "high": 0.5826,
+    "target_precision": 0.9,
+    "met": {
+      "low": true,
+      "high": true
+    },
+    "rule": "widest per-dataset bounds; each dataset reaches the target on each side (class-balanced prior)",
+    "per_dataset": {
+      "celeb_df": {
+        "low": 0.4184,
+        "high": 0.5045,
+        "target_precision": 0.9,
+        "low_precision": 1.0,
+        "high_precision": 0.9137931034482759,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 74,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "deepguard_inswapper": {
+        "low": 0.2633,
+        "high": 0.5826,
+        "target_precision": 0.9,
+        "low_precision": 0.9883365585842753,
+        "high_precision": 0.9969615696477737,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 674,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "faceforensics": {
+        "low": 0.3793,
+        "high": 0.5109,
+        "target_precision": 0.9,
+        "low_precision": 0.9005009903297215,
+        "high_precision": 0.9808507528139161,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 192,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      }
+    }
+  },
+  "fp16_max_score_difference": 0.0033701062202453613,
+  "evaluation_report": "reports/eval_v8_final.json"
+}

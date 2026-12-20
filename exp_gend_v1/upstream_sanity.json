@@ -1,0 +1,20 @@
+{
+  "purpose": "Adapter sanity check on the authors own examples, not independent accuracy evidence.",
+  "records": [
+    {
+      "source": "https://raw.githubusercontent.com/yermandy/GenD/387a42266dd385fbe8f7626c5d3aa03eea3bfaab/datasets/FF/DF/000_003/000.png",
+      "label": 1,
+      "sha256": "b2c605732c6b2152320a986173c1a3dc7544938e948aa46444340831b8018060",
+      "score": 0.9670391082763672,
+      "correct": true
+    },
+    {
+      "source": "https://raw.githubusercontent.com/yermandy/GenD/387a42266dd385fbe8f7626c5d3aa03eea3bfaab/datasets/FF/real/000/000.png",
+      "label": 0,
+      "sha256": "33813fa2f7a716f20f27f11bf7e4126c53136108bec3db92dd6001e9453b185a",
+      "score": 0.31924229860305786,
+      "correct": true
+    }
+  ],
+  "cpu_seconds": 0.579592699999921
+}

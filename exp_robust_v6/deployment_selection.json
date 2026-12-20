@@ -1,0 +1,142 @@
+{
+  "selected_experiment": null,
+  "candidates": [
+    {
+      "experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v4",
+      "assessment": {
+        "eligible": false,
+        "checks": {
+          "strict_test_video_auc_at_least_0_90": true,
+          "strict_test_balanced_accuracy_at_least_0_80": true,
+          "strict_test_real_recall_at_least_0_80": true,
+          "strict_test_fake_recall_at_least_0_85": true,
+          "historical_balanced_accuracy_improves_by_0_005": false,
+          "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+          "historical_fake_recall_decreases_by_no_more_than_0_03": true,
+          "original_promotion_checks": false,
+          "compared_with_previous_active_v3": true,
+          "celeb_df_real_recall_at_least_0_80": true,
+          "celeb_df_fake_recall_at_least_0_85": true,
+          "celeb_df_strict_balanced_accuracy_nonregression": true,
+          "faceforensics_real_recall_at_least_0_80": true,
+          "faceforensics_fake_recall_at_least_0_85": false,
+          "faceforensics_strict_balanced_accuracy_nonregression": true,
+          "deepguard_inswapper_real_recall_at_least_0_80": true,
+          "deepguard_inswapper_fake_recall_at_least_0_85": true,
+          "new_photo_group_holdout_balanced_accuracy_at_least_0_85": true
+        },
+        "reasons": [
+          "historical_balanced_accuracy_improves_by_0_005",
+          "original_promotion_checks",
+          "faceforensics_fake_recall_at_least_0_85"
+        ],
+        "note": "Legacy benchmarks were reused. New source-photo groups do not establish unseen-person or unseen-generator accuracy."
+      },
+      "validation_auc": 0.9948588702158242,
+      "validation_balanced_accuracy": 0.9760815247392429,
+      "active_members": 1
+    },
+    {
+      "experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v5",
+      "assessment": {
+        "eligible": false,
+        "checks": {
+          "strict_test_video_auc_at_least_0_90": true,
+          "strict_test_balanced_accuracy_at_least_0_80": true,
+          "strict_test_real_recall_at_least_0_80": true,
+          "strict_test_fake_recall_at_least_0_85": true,
+          "historical_balanced_accuracy_improves_by_0_005": false,
+          "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+          "historical_fake_recall_decreases_by_no_more_than_0_03": true,
+          "original_promotion_checks": false,
+          "compared_with_previous_active_v3": true,
+          "celeb_df_real_recall_at_least_0_80": true,
+          "celeb_df_fake_recall_at_least_0_85": true,
+          "celeb_df_strict_balanced_accuracy_nonregression": true,
+          "faceforensics_real_recall_at_least_0_80": true,
+          "faceforensics_fake_recall_at_least_0_85": false,
+          "faceforensics_strict_balanced_accuracy_nonregression": false,
+          "deepguard_inswapper_real_recall_at_least_0_80": true,
+          "deepguard_inswapper_fake_recall_at_least_0_85": true,
+          "new_photo_group_holdout_balanced_accuracy_at_least_0_85": true
+        },
+        "reasons": [
+          "historical_balanced_accuracy_improves_by_0_005",
+          "original_promotion_checks",
+          "faceforensics_fake_recall_at_least_0_85",
+          "faceforensics_strict_balanced_accuracy_nonregression"
+        ],
+        "note": "Legacy benchmarks were reused. New source-photo groups do not establish unseen-person or unseen-generator accuracy."
+      },
+      "validation_auc": 0.9926177891855431,
+      "validation_balanced_accuracy": 0.9650774281646765,
+      "active_members": 1
+    },
+    {
+      "experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v6",
+      "assessment": {
+        "eligible": false,
+        "checks": {
+          "strict_test_video_auc_at_least_0_90": true,
+          "strict_test_balanced_accuracy_at_least_0_80": true,
+          "strict_test_real_recall_at_least_0_80": true,
+          "strict_test_fake_recall_at_least_0_85": true,
+          "historical_balanced_accuracy_improves_by_0_005": true,
+          "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+          "historical_fake_recall_decreases_by_no_more_than_0_03": true,
+          "original_promotion_checks": true,
+          "compared_with_previous_active_v3": true,
+          "celeb_df_real_recall_at_least_0_80": true,
+          "celeb_df_fake_recall_at_least_0_85": true,
+          "celeb_df_strict_balanced_accuracy_nonregression": true,
+          "faceforensics_real_recall_at_least_0_80": true,
+          "faceforensics_fake_recall_at_least_0_85": false,
+          "faceforensics_strict_balanced_accuracy_nonregression": true,
+          "deepguard_inswapper_real_recall_at_least_0_80": true,
+          "deepguard_inswapper_fake_recall_at_least_0_85": true,
+          "new_photo_group_holdout_balanced_accuracy_at_least_0_85": true
+        },
+        "reasons": [
+          "faceforensics_fake_recall_at_least_0_85"
+        ],
+        "note": "Legacy benchmarks were reused. New source-photo groups do not establish unseen-person or unseen-generator accuracy."
+      },
+      "validation_auc": 0.9962457626127642,
+      "validation_balanced_accuracy": 0.980374211917836,
+      "active_members": 2
+    },
+    {
+      "experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v7",
+      "assessment": {
+        "eligible": false,
+        "checks": {
+          "strict_test_video_auc_at_least_0_90": true,
+          "strict_test_balanced_accuracy_at_least_0_80": true,
+          "strict_test_real_recall_at_least_0_80": true,
+          "strict_test_fake_recall_at_least_0_85": true,
+          "historical_balanced_accuracy_improves_by_0_005": true,
+          "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+          "historical_fake_recall_decreases_by_no_more_than_0_03": true,
+          "original_promotion_checks": true,
+          "compared_with_previous_active_v3": true,
+          "celeb_df_real_recall_at_least_0_80": true,
+          "celeb_df_fake_recall_at_least_0_85": true,
+          "celeb_df_strict_balanced_accuracy_nonregression": true,
+          "faceforensics_real_recall_at_least_0_80": true,
+          "faceforensics_fake_recall_at_least_0_85": false,
+          "faceforensics_strict_balanced_accuracy_nonregression": true,
+          "deepguard_inswapper_real_recall_at_least_0_80": true,
+          "deepguard_inswapper_fake_recall_at_least_0_85": true,
+          "new_photo_group_holdout_balanced_accuracy_at_least_0_85": true
+        },
+        "reasons": [
+          "faceforensics_fake_recall_at_least_0_85"
+        ],
+        "note": "Legacy benchmarks were reused. New source-photo groups do not establish unseen-person or unseen-generator accuracy."
+      },
+      "validation_auc": 0.9962457626127642,
+      "validation_balanced_accuracy": 0.980374211917836,
+      "active_members": 2
+    }
+  ]
+}

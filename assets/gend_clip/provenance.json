@@ -1,0 +1,15 @@
+{
+  "model": "yermandy/GenD_CLIP_L_14",
+  "revision": "891ce014a0308386c4d7d25b3dcf436a22db5504",
+  "code_revision": "387a42266dd385fbe8f7626c5d3aa03eea3bfaab",
+  "clip_revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+  "weight_sha256": "d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833",
+  "weight_bytes": 1215928160,
+  "class_to_idx": {
+    "real": 0,
+    "fake": 1
+  },
+  "source": "https://github.com/yermandy/GenD",
+  "license": "MIT",
+  "purpose": "Candidate comparison, not automatic deployment"
+}

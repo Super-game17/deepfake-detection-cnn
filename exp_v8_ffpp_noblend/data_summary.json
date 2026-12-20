@@ -1,0 +1,139 @@
+{
+  "seed": 42,
+  "input_images": 970675,
+  "selected_images": 95114,
+  "detectors": [
+    "scrfd"
+  ],
+  "excluded_methods": [
+    "DeepFakeDetection"
+  ],
+  "rows_removed_by_detector_or_method_filter": {
+    "other_detectors": 288354,
+    "excluded_methods": 49303
+  },
+  "provenance_recovery": {
+    "haar": {
+      "ambiguous_paths": 47116,
+      "verified": 47079,
+      "unverified": 37,
+      "verified_methods": {
+        "NeuralTextures": 36206,
+        "FaceShifter": 9384,
+        "FaceSwap": 1325,
+        "Face2Face": 164
+      },
+      "method_time_bands": {
+        "Deepfakes": [
+          1790202224.480345,
+          1790204151.1784096
+        ],
+        "Face2Face": [
+          1790204156.5974689,
+          1790206063.1714687
+        ],
+        "FaceShifter": [
+          1790206063.6177545,
+          1790207978.0233893
+        ],
+        "FaceSwap": [
+          1790207978.38325,
+          1790209515.6460679
+        ],
+        "NeuralTextures": [
+          1790209517.125093,
+          1790211043.6531284
+        ]
+      }
+    },
+    "scrfd": {
+      "ambiguous_paths": 36394,
+      "verified": 34033,
+      "unverified": 2361,
+      "verified_methods": {
+        "NeuralTextures": 26908,
+        "FaceShifter": 6974,
+        "FaceSwap": 147,
+        "Face2Face": 4
+      },
+      "method_time_bands": {
+        "Deepfakes": [
+          1790279884.4980638,
+          1790281500.2674868
+        ],
+        "Face2Face": [
+          1790281988.542464,
+          1790284556.5661242
+        ],
+        "FaceShifter": [
+          1790284604.0924883,
+          1790288127.542889
+        ],
+        "FaceSwap": [
+          1790288411.0410075,
+          1790291100.9483259
+        ],
+        "NeuralTextures": [
+          1790291678.1834095,
+          1790296170.6538217
+        ]
+      }
+    }
+  },
+  "duplicate_image_path_rows_removed": 274221,
+  "image_paths_with_ambiguous_method_provenance": 0,
+  "discarded_nonprimary_faces": 116563,
+  "cross_identity_images_excluded_from_strict_partitions": 45575,
+  "historical_test_images_reserved_from_training_and_selection": 32368,
+  "images_per_partition_dataset_label": {
+    "calibration/celeb_df/0": 76,
+    "calibration/celeb_df/1": 32,
+    "calibration/faceforensics/0": 116,
+    "calibration/faceforensics/1": 193,
+    "historical_test/celeb_df/0": 1060,
+    "historical_test/celeb_df/1": 4532,
+    "historical_test/faceforensics/0": 344,
+    "historical_test/faceforensics/1": 723,
+    "test/celeb_df/0": 361,
+    "test/celeb_df/1": 136,
+    "test/faceforensics/0": 400,
+    "test/faceforensics/1": 749,
+    "train/celeb_df/0": 7721,
+    "train/celeb_df/1": 47524,
+    "train/faceforensics/0": 11651,
+    "train/faceforensics/1": 18457,
+    "val/celeb_df/0": 212,
+    "val/celeb_df/1": 84,
+    "val/faceforensics/0": 244,
+    "val/faceforensics/1": 499
+  },
+  "videos_per_partition": {
+    "calibration": 106,
+    "historical_test": 1674,
+    "test": 426,
+    "train": 5644,
+    "val": 266
+  },
+  "identity_assignment_counts": {
+    "train": 1109,
+    "val": 139,
+    "test": 139
+  },
+  "protocol": [
+    "Clean ImageNet initialization is required; historical deepfake weights have prior exposure.",
+    "Recognized source and target actor IDs do not overlap training/strict validation/test folds.",
+    "FF++ paired videos are assigned together using connected components.",
+    "Cross-fold Celeb-DF/DFD actor pairs are excluded from strict partitions.",
+    "All historical test videos are excluded from training, model selection, and calibration.",
+    "Validation and calibration use separate videos, but may share held-out actors.",
+    "YouTube real clips have no verified actor identities; they are separated by video IDs only.",
+    "Historical test overlaps strict test; it is a comparison protocol, not an independent dataset.",
+    "Stored frame labels inherit video labels; face-level labels have not been manually verified.",
+    "Legacy export filename collisions made some method labels unreliable; these are marked unverified.",
+    "FF++ methods of overwritten crops recovered from export row order and confirmed by file time bands.",
+    "Only SCRFD crops are used; Haar crops contained frames without a detectable face.",
+    "DeepFakeDetection fakes are excluded because no DeepFakeDetection real videos exist in the data.",
+    "Crops without a YuNet-verified face are removed.",
+    "Public InSwapper pairs are re-cropped with the app's crop rule; their photo-group splits match exp_robust_v4."
+  ]
+}

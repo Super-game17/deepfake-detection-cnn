@@ -1,0 +1,29 @@
+{
+  "changed_fraction": 0.024434695013652148,
+  "face_regions": [
+    {
+      "box": [
+        250,
+        118,
+        410,
+        348
+      ],
+      "changed_fraction": 0.1783695652173913,
+      "comparable": true,
+      "differences_located": true
+    }
+  ],
+  "alignment": {
+    "method": "background_features",
+    "matches": 242,
+    "inliers": 213,
+    "scene_coverage": 0.5623127120987348
+  },
+  "overlap": 0.9823697916666667,
+  "difference_threshold": 12.0,
+  "limited_background": false,
+  "interpretation": "Local visual changes relative to a supplied reference; not proof of a deepfake.",
+  "elapsed_seconds": 0.3697743999946397,
+  "labels_source": "User says the left version is the original; not independently authenticated.",
+  "regression_image_sha256": "7a4ed35863bd2998c43589576f42c9e90d82b781c72b8d8e308fd74d10e371a3"
+}

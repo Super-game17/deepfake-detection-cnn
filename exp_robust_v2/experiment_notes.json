@@ -1,0 +1,16 @@
+{
+  "model": "resnet50",
+  "training_seed": 1337,
+  "identity_split_seed": 42,
+  "same_manifest_as": "exp_robust_v1",
+  "max_hours": 1.25,
+  "comparison_note": "The held-out benchmarks are reused for architecture comparison; they remain excluded from fitting. This is not a second independent blind test.",
+  "planned_fusion_weights_for_convnext": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "fusion_selection": "Choose by validation macro video AUC, not by test or the supplied comparison image."
+}

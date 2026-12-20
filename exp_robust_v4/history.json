@@ -1,0 +1,4397 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.5613881901760275,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.6864237084501401,
+        "balanced_accuracy": 0.6878957721430303,
+        "roc_auc": 0.7849880217776529,
+        "f1": 0.613714849531327,
+        "log_loss": 0.6053674244445951,
+        "confusion_matrix": [
+          [
+            1092,
+            147
+          ],
+          [
+            636,
+            622
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.8679867986798679,
+        "balanced_accuracy": 0.8695487957232924,
+        "roc_auc": 0.9607532661223936,
+        "f1": 0.8564593301435407,
+        "log_loss": 0.31113629151684963,
+        "confusion_matrix": [
+          [
+            431,
+            16
+          ],
+          [
+            104,
+            358
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.7432432432432432,
+          "balanced_accuracy": 0.7632524707996406,
+          "roc_auc": 0.9110512129380054,
+          "f1": 0.6415094339622641,
+          "log_loss": 0.4879355913700483,
+          "confusion_matrix": [
+            [
+              38,
+              15
+            ],
+            [
+              4,
+              17
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9762611275964391,
+          "balanced_accuracy": 0.9765395894428153,
+          "roc_auc": 0.9989520312100958,
+          "f1": 0.975975975975976,
+          "log_loss": 0.1567496746831539,
+          "confusion_matrix": [
+            [
+              333,
+              0
+            ],
+            [
+              16,
+              325
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.4720496894409938,
+          "balanced_accuracy": 0.5718032786885245,
+          "roc_auc": 0.7239344262295082,
+          "f1": 0.27350427350427353,
+          "log_loss": 0.8761886614347016,
+          "confusion_matrix": [
+            [
+              60,
+              1
+            ],
+            [
+              84,
+              16
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.7804878048780488,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8767123287671232,
+          "log_loss": 0.4415449640108564,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              36,
+              128
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.875,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9333333333333333,
+          "log_loss": 0.3979429440972809,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              28
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.16862745098039217,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.28859060402684567,
+          "log_loss": 1.4457199747347382,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              212,
+              43
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.5704737209535442,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.6307697216937139,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9530791788856305,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.975975975975976,
+          "log_loss": 0.21452474856492976,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              16,
+              325
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9344262295081968,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.242603536089764,
+          "confusion_matrix": [
+            [
+              456,
+              32
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.8468708388814914,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.34203421613191565,
+          "confusion_matrix": [
+            [
+              636,
+              115
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.20950323974082075,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.3464285714285714,
+          "log_loss": 1.3080203857900368,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              366,
+              97
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.8779792234592031
+    },
+    "improved": true,
+    "elapsed_seconds": 139.95300000000861
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.3371367832490553,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.8213856627953544,
+        "balanced_accuracy": 0.8221676668835194,
+        "roc_auc": 0.9223362730341793,
+        "f1": 0.8023049645390071,
+        "log_loss": 0.38237940399731807,
+        "confusion_matrix": [
+          [
+            1146,
+            93
+          ],
+          [
+            353,
+            905
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.933993399339934,
+        "balanced_accuracy": 0.9348470321624684,
+        "roc_auc": 0.9914703119401105,
+        "f1": 0.9315068493150684,
+        "log_loss": 0.14250716531184793,
+        "confusion_matrix": [
+          [
+            441,
+            6
+          ],
+          [
+            54,
+            408
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9054054054054054,
+          "balanced_accuracy": 0.8908355795148248,
+          "roc_auc": 0.9829290206648698,
+          "f1": 0.8372093023255814,
+          "log_loss": 0.26197514115890436,
+          "confusion_matrix": [
+            [
+              49,
+              4
+            ],
+            [
+              3,
+              18
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9881305637982196,
+          "balanced_accuracy": 0.9882345688797302,
+          "roc_auc": 0.9997578223384675,
+          "f1": 0.9881656804733728,
+          "log_loss": 0.03889877646256257,
+          "confusion_matrix": [
+            [
+              332,
+              1
+            ],
+            [
+              7,
+              334
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.7204968944099379,
+          "balanced_accuracy": 0.7718032786885246,
+          "roc_auc": 0.9154098360655738,
+          "f1": 0.7133757961783439,
+          "log_loss": 0.5213358850120725,
+          "confusion_matrix": [
+            [
+              60,
+              1
+            ],
+            [
+              44,
+              56
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.8414634146341463,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9139072847682119,
+          "log_loss": 0.28177371043087546,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              26,
+              138
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.9375,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.967741935483871,
+          "log_loss": 0.1398415259689882,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              30
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.6784313725490196,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8084112149532711,
+          "log_loss": 0.6552367194967871,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              82,
+              173
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.4394553424591048,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.23669281228299296,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9794721407624634,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9896296296296296,
+          "log_loss": 0.04478808500302731,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              334
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9262295081967213,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.20648434287413128,
+          "confusion_matrix": [
+            [
+              452,
+              36
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9241011984021305,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.20598748148143778,
+          "confusion_matrix": [
+            [
+              694,
+              57
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.4946004319654428,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.661849710982659,
+          "log_loss": 1.0003906966945622,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              234,
+              229
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9660322263563037
+    },
+    "improved": true,
+    "elapsed_seconds": 249.26600000000326
+  },
+  {
+    "epoch": 3,
+    "training_loss": 0.26427211420377716,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.8482178614337205,
+        "balanced_accuracy": 0.8488947571699317,
+        "roc_auc": 0.9407411613293968,
+        "f1": 0.83457005674378,
+        "log_loss": 0.3418776877113664,
+        "confusion_matrix": [
+          [
+            1162,
+            77
+          ],
+          [
+            302,
+            956
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9537953795379538,
+        "balanced_accuracy": 0.9543638687933991,
+        "roc_auc": 0.9936711312550238,
+        "f1": 0.952914798206278,
+        "log_loss": 0.11946844524257988,
+        "confusion_matrix": [
+          [
+            442,
+            5
+          ],
+          [
+            37,
+            425
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9594594594594594,
+          "balanced_accuracy": 0.9716981132075472,
+          "roc_auc": 0.9946091644204852,
+          "f1": 0.9333333333333333,
+          "log_loss": 0.20723166077232658,
+          "confusion_matrix": [
+            [
+              50,
+              3
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9940652818991098,
+          "balanced_accuracy": 0.9940644456773489,
+          "roc_auc": 0.9997974514103547,
+          "f1": 0.9941348973607038,
+          "log_loss": 0.030681384921367457,
+          "confusion_matrix": [
+            [
+              331,
+              2
+            ],
+            [
+              2,
+              339
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.782608695652174,
+          "balanced_accuracy": 0.825,
+          "roc_auc": 0.9463934426229508,
+          "f1": 0.7878787878787878,
+          "log_loss": 0.4508224869028031,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              35,
+              65
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.8719512195121951,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9315960912052117,
+          "log_loss": 0.22346639159444764,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              21,
+              143
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.90625,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9508196721311475,
+          "log_loss": 0.12105726249638832,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              29
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.7647058823529411,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8666666666666667,
+          "log_loss": 0.5388843494635761,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              60,
+              195
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.400734816887651,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.15453640675666516,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9941348973607038,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9970588235294118,
+          "log_loss": 0.022430740182824527,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              339
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.944672131147541,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.1615842897158535,
+          "confusion_matrix": [
+            [
+              461,
+              27
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.933422103861518,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.18544990046998838,
+          "confusion_matrix": [
+            [
+              701,
+              50
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.5377969762419006,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.699438202247191,
+          "log_loss": 0.9654424609147371,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              214,
+              249
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9802666861512636
+    },
+    "improved": true,
+    "elapsed_seconds": 354.43799999999464
+  },
+  {
+    "epoch": 4,
+    "training_loss": 0.22763373650377616,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.8706447737284742,
+        "balanced_accuracy": 0.8711766887240466,
+        "roc_auc": 0.9558300645040427,
+        "f1": 0.8619067977768277,
+        "log_loss": 0.28854459920717584,
+        "confusion_matrix": [
+          [
+            1166,
+            73
+          ],
+          [
+            250,
+            1008
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9636963696369637,
+        "balanced_accuracy": 0.964176762834481,
+        "roc_auc": 0.9962569123642948,
+        "f1": 0.9632107023411371,
+        "log_loss": 0.10020849887808365,
+        "confusion_matrix": [
+          [
+            444,
+            3
+          ],
+          [
+            30,
+            432
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.972972972972973,
+          "balanced_accuracy": 0.9667565139263252,
+          "roc_auc": 0.9946091644204852,
+          "f1": 0.9523809523809523,
+          "log_loss": 0.1794753190214193,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              1,
+              20
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9955489614243324,
+          "balanced_accuracy": 0.9955307213371729,
+          "roc_auc": 0.9997358061874191,
+          "f1": 0.9956076134699854,
+          "log_loss": 0.02932470934173395,
+          "confusion_matrix": [
+            [
+              331,
+              2
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.8260869565217391,
+          "balanced_accuracy": 0.86,
+          "roc_auc": 0.9691803278688526,
+          "f1": 0.8372093023255814,
+          "log_loss": 0.3605186197283498,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              28,
+              72
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.8658536585365854,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9281045751633987,
+          "log_loss": 0.20626890457877722,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              22,
+              142
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.9375,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.967741935483871,
+          "log_loss": 0.09884501151137456,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              30
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8431372549019608,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9148936170212766,
+          "log_loss": 0.34403969721177735,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              40,
+              215
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.2568543195569966,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.058320480280248874,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.022958380663332972,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9405737704918032,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.17186601534259746,
+          "confusion_matrix": [
+            [
+              459,
+              29
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9414114513981359,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.16090433137903326,
+          "confusion_matrix": [
+            [
+              707,
+              44
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.6047516198704104,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.7537012113055181,
+          "log_loss": 0.8221684566600415,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              183,
+              280
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9878417661589189
+    },
+    "improved": true,
+    "elapsed_seconds": 485.5
+  },
+  {
+    "epoch": 5,
+    "training_loss": 0.20457444574761516,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.8910692831397677,
+        "balanced_accuracy": 0.8915200986487128,
+        "roc_auc": 0.9621171876904678,
+        "f1": 0.8850380388841927,
+        "log_loss": 0.27269491444266575,
+        "confusion_matrix": [
+          [
+            1178,
+            61
+          ],
+          [
+            211,
+            1047
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9680968096809681,
+        "balanced_accuracy": 0.9684694500130742,
+        "roc_auc": 0.996564397571109,
+        "f1": 0.9678848283499446,
+        "log_loss": 0.09343946973107065,
+        "confusion_matrix": [
+          [
+            443,
+            4
+          ],
+          [
+            25,
+            437
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.972972972972973,
+          "balanced_accuracy": 0.9811320754716981,
+          "roc_auc": 1.0,
+          "f1": 0.9545454545454546,
+          "log_loss": 0.15238797155698275,
+          "confusion_matrix": [
+            [
+              51,
+              2
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9955489614243324,
+          "balanced_accuracy": 0.9955307213371729,
+          "roc_auc": 0.9996785641946933,
+          "f1": 0.9956076134699854,
+          "log_loss": 0.03014158106062629,
+          "confusion_matrix": [
+            [
+              331,
+              2
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.8509316770186336,
+          "balanced_accuracy": 0.88,
+          "roc_auc": 0.9732786885245901,
+          "f1": 0.8636363636363636,
+          "log_loss": 0.3313313195991577,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              24,
+              76
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9146341463414634,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9554140127388535,
+          "log_loss": 0.14654168784618601,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              14,
+              150
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.9375,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.967741935483871,
+          "log_loss": 0.10438842993920466,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              30
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8784313725490196,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9352818371607515,
+          "log_loss": 0.3217527179815101,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              31,
+              224
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.2326987712967932,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.025897682667089694,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.02605542515240576,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9569672131147541,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.1473017024237051,
+          "confusion_matrix": [
+            [
+              467,
+              21
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9467376830892144,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.15396992061134906,
+          "confusion_matrix": [
+            [
+              711,
+              40
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.652267818574514,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.7895424836601307,
+          "log_loss": 0.8047692340153345,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              161,
+              302
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9909857509064278
+    },
+    "improved": true,
+    "elapsed_seconds": 622.3589999999967
+  },
+  {
+    "epoch": 6,
+    "training_loss": 0.18460121896350756,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.8930716860232278,
+        "balanced_accuracy": 0.8934586202781616,
+        "roc_auc": 0.9664471835458874,
+        "f1": 0.8881441139505656,
+        "log_loss": 0.2546665492521281,
+        "confusion_matrix": [
+          [
+            1170,
+            69
+          ],
+          [
+            198,
+            1060
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9735973597359736,
+        "balanced_accuracy": 0.9739170225747407,
+        "roc_auc": 0.9967024027426713,
+        "f1": 0.9735099337748344,
+        "log_loss": 0.08740435989037433,
+        "confusion_matrix": [
+          [
+            444,
+            3
+          ],
+          [
+            21,
+            441
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.14215852254195607,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9955489614243324,
+          "balanced_accuracy": 0.9955307213371729,
+          "roc_auc": 0.9997886449499352,
+          "f1": 0.9956076134699854,
+          "log_loss": 0.026471758013233596,
+          "confusion_matrix": [
+            [
+              331,
+              2
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.8757763975155279,
+          "balanced_accuracy": 0.9,
+          "roc_auc": 0.9719672131147541,
+          "f1": 0.8888888888888888,
+          "log_loss": 0.3173221588281124,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              20,
+              80
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9329268292682927,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9652996845425867,
+          "log_loss": 0.13049753521875576,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              11,
+              153
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.9375,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.967741935483871,
+          "log_loss": 0.10255152007955823,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              30
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8666666666666667,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9285714285714286,
+          "log_loss": 0.3308769646783369,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              221
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.801609302158151,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.024726280462587773,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.02187200839979156,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.944672131147541,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.14304638827199168,
+          "confusion_matrix": [
+            [
+              461,
+              27
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9440745672436751,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.1430986610866063,
+          "confusion_matrix": [
+            [
+              709,
+              42
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.6803455723542117,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8097686375321337,
+          "log_loss": 0.7310701325470522,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              148,
+              315
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9905852860215631
+    },
+    "improved": false,
+    "elapsed_seconds": 759.4689999999828
+  },
+  {
+    "epoch": 7,
+    "training_loss": 0.17716382809643014,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.893872647176612,
+        "balanced_accuracy": 0.8943144825497766,
+        "roc_auc": 0.9671936571238666,
+        "f1": 0.8881384550443225,
+        "log_loss": 0.26137756438790694,
+        "confusion_matrix": [
+          [
+            1180,
+            59
+          ],
+          [
+            206,
+            1052
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9713971397139713,
+        "balanced_accuracy": 0.9717525204102385,
+        "roc_auc": 0.996881567351366,
+        "f1": 0.9712389380530974,
+        "log_loss": 0.08693099655517804,
+        "confusion_matrix": [
+          [
+            444,
+            3
+          ],
+          [
+            23,
+            439
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.15354636157617813,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9955489614243324,
+          "balanced_accuracy": 0.9955307213371729,
+          "roc_auc": 0.9997798384895159,
+          "f1": 0.9956076134699854,
+          "log_loss": 0.02823419284270973,
+          "confusion_matrix": [
+            [
+              331,
+              2
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.8633540372670807,
+          "balanced_accuracy": 0.89,
+          "roc_auc": 0.9806557377049181,
+          "f1": 0.8764044943820225,
+          "log_loss": 0.3020372617144926,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              22,
+              78
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.926829268292683,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9620253164556962,
+          "log_loss": 0.14255662035597313,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              152
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.9375,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.967741935483871,
+          "log_loss": 0.07089161159407416,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              30
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8745098039215686,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9330543933054394,
+          "log_loss": 0.2971730986602526,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              223
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.5,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.6666666666666666,
+          "log_loss": 1.0963236848482552,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.011756090832452593,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.0228671434476296,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9651639344262295,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.11704118260313243,
+          "confusion_matrix": [
+            [
+              471,
+              17
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9440745672436751,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.15931481939728323,
+          "confusion_matrix": [
+            [
+              709,
+              42
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.6587473002159827,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.7942708333333334,
+          "log_loss": 0.78719048586391,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              158,
+              305
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9934785253981446
+    },
+    "improved": true,
+    "elapsed_seconds": 897.1719999999914
+  },
+  {
+    "epoch": 8,
+    "training_loss": 0.16568386793369427,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.8926712054465359,
+        "balanced_accuracy": 0.8930428790847534,
+        "roc_auc": 0.969294176672043,
+        "f1": 0.8879598662207357,
+        "log_loss": 0.24989771199562408,
+        "confusion_matrix": [
+          [
+            1167,
+            72
+          ],
+          [
+            196,
+            1062
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9713971397139713,
+        "balanced_accuracy": 0.9717162032598274,
+        "roc_auc": 0.9969106210716949,
+        "f1": 0.9713024282560706,
+        "log_loss": 0.0848188740208476,
+        "confusion_matrix": [
+          [
+            443,
+            4
+          ],
+          [
+            22,
+            440
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.13687875808848265,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9940652818991098,
+          "balanced_accuracy": 0.9940292198356715,
+          "roc_auc": 0.9996741609644836,
+          "f1": 0.9941520467836257,
+          "log_loss": 0.0298488635876943,
+          "confusion_matrix": [
+            [
+              330,
+              3
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.8695652173913043,
+          "balanced_accuracy": 0.895,
+          "roc_auc": 0.9790163934426229,
+          "f1": 0.88268156424581,
+          "log_loss": 0.29101362936830305,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              21,
+              79
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9451219512195121,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9717868338557993,
+          "log_loss": 0.10872249913327997,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              155
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.05253948257478379,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              32
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8705882352941177,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9308176100628931,
+          "log_loss": 0.29865180515847733,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              33,
+              222
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.134631785122403,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.01373067097752127,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.024080583798969598,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9467213114754098,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.13349188425247854,
+          "confusion_matrix": [
+            [
+              462,
+              26
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9387483355525965,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.144830757693739,
+          "confusion_matrix": [
+            [
+              705,
+              46
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.673866090712743,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8051612903225807,
+          "log_loss": 0.7428082319169161,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              151,
+              312
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9928968514690356
+    },
+    "improved": false,
+    "elapsed_seconds": 1034.9379999999946
+  },
+  {
+    "epoch": 9,
+    "training_loss": 0.15630837558031394,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.89547456948338,
+        "balanced_accuracy": 0.8958128831010187,
+        "roc_auc": 0.9711201017282772,
+        "f1": 0.8913857677902621,
+        "log_loss": 0.24439517391093726,
+        "confusion_matrix": [
+          [
+            1165,
+            74
+          ],
+          [
+            187,
+            1071
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9702970297029703,
+        "balanced_accuracy": 0.9705250007263431,
+        "roc_auc": 0.996423971256186,
+        "f1": 0.9703622392974753,
+        "log_loss": 0.08471204367915192,
+        "confusion_matrix": [
+          [
+            440,
+            7
+          ],
+          [
+            20,
+            442
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.1276854378763181,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9910979228486647,
+          "balanced_accuracy": 0.9910262168326684,
+          "roc_auc": 0.9991061442674346,
+          "f1": 0.9912536443148688,
+          "log_loss": 0.034481898560706575,
+          "confusion_matrix": [
+            [
+              328,
+              5
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.8757763975155279,
+          "balanced_accuracy": 0.8968032786885246,
+          "roc_auc": 0.98,
+          "f1": 0.8901098901098901,
+          "log_loss": 0.27524053212164795,
+          "confusion_matrix": [
+            [
+              60,
+              1
+            ],
+            [
+              19,
+              81
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9573170731707317,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9781931464174455,
+          "log_loss": 0.0983019835484248,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              157
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.9375,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.967741935483871,
+          "log_loss": 0.08748071574717237,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              30
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8745098039215686,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9330543933054394,
+          "log_loss": 0.2737511171922383,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              223
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 1.0163238965683261,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.007606094404333938,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.023756802924246454,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9487704918032787,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.13702007686452503,
+          "confusion_matrix": [
+            [
+              463,
+              25
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9347536617842876,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.14897586098748528,
+          "confusion_matrix": [
+            [
+              702,
+              49
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.6911447084233261,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8173690932311622,
+          "log_loss": 0.7184434414028934,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              143,
+              320
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9930353814224783
+    },
+    "improved": false,
+    "elapsed_seconds": 1172.8280000000086
+  },
+  {
+    "epoch": 10,
+    "training_loss": 0.15218006882544918,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.9022827392871445,
+        "balanced_accuracy": 0.9026610644257702,
+        "roc_auc": 0.9715210866756231,
+        "f1": 0.897907949790795,
+        "log_loss": 0.24841542114496215,
+        "confusion_matrix": [
+          [
+            1180,
+            59
+          ],
+          [
+            185,
+            1073
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9735973597359736,
+        "balanced_accuracy": 0.9739170225747407,
+        "roc_auc": 0.99712368168744,
+        "f1": 0.9735099337748344,
+        "log_loss": 0.07906527731412002,
+        "confusion_matrix": [
+          [
+            444,
+            3
+          ],
+          [
+            21,
+            441
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.12589462456173656,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9955489614243324,
+          "balanced_accuracy": 0.9955307213371729,
+          "roc_auc": 0.9993219025477089,
+          "f1": 0.9956076134699854,
+          "log_loss": 0.02804301531946248,
+          "confusion_matrix": [
+            [
+              331,
+              2
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.8757763975155279,
+          "balanced_accuracy": 0.9,
+          "roc_auc": 0.9836065573770492,
+          "f1": 0.8888888888888888,
+          "log_loss": 0.2711375312773223,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              20,
+              80
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9634146341463414,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9813664596273292,
+          "log_loss": 0.09016335420684023,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              158
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.96875,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9841269841269841,
+          "log_loss": 0.08016149703019584,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              31
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8823529411764706,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9375,
+          "log_loss": 0.2768960167767248,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              225
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 0.5,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.6666666666666666,
+          "log_loss": 0.5012177516516497,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.009167531083942233,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.025610939061205196,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9590163934426229,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.10946910237988923,
+          "confusion_matrix": [
+            [
+              468,
+              20
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.948069241011984,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.1441783209934913,
+          "confusion_matrix": [
+            [
+              712,
+              39
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.6846652267818575,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8128205128205128,
+          "log_loss": 0.779458077849377,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              146,
+              317
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.994309486641586
+    },
+    "improved": true,
+    "elapsed_seconds": 1311.0629999999946
+  },
+  {
+    "epoch": 11,
+    "training_loss": 0.14285128837218508,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.9026832198638366,
+        "balanced_accuracy": 0.9029610011663851,
+        "roc_auc": 0.9722313112143621,
+        "f1": 0.8997111019397441,
+        "log_loss": 0.23749000195760428,
+        "confusion_matrix": [
+          [
+            1164,
+            75
+          ],
+          [
+            168,
+            1090
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9757975797579758,
+        "balanced_accuracy": 0.9758999389871873,
+        "roc_auc": 0.9970098879494852,
+        "f1": 0.9760348583877996,
+        "log_loss": 0.07826628184834203,
+        "confusion_matrix": [
+          [
+            439,
+            8
+          ],
+          [
+            14,
+            448
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.1268058419441676,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9925816023738873,
+          "balanced_accuracy": 0.99252771833417,
+          "roc_auc": 0.9991501765695314,
+          "f1": 0.9927007299270073,
+          "log_loss": 0.032885786295425865,
+          "confusion_matrix": [
+            [
+              329,
+              4
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.9006211180124224,
+          "balanced_accuracy": 0.9104098360655737,
+          "roc_auc": 0.9824590163934426,
+          "f1": 0.9157894736842105,
+          "log_loss": 0.24593414865315194,
+          "confusion_matrix": [
+            [
+              58,
+              3
+            ],
+            [
+              13,
+              87
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9329268292682927,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9652996845425867,
+          "log_loss": 0.12601268356481649,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              11,
+              153
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.96875,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9841269841269841,
+          "log_loss": 0.0570439477424353,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              31
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8901960784313725,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.941908713692946,
+          "log_loss": 0.24018346798003043,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              28,
+              227
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.5223507056218069,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.008614483762175522,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.024473425334887475,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.930327868852459,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.15238008996642177,
+          "confusion_matrix": [
+            [
+              454,
+              34
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9454061251664447,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.14722165982521507,
+          "confusion_matrix": [
+            [
+              710,
+              41
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.7257019438444925,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8410513141426783,
+          "log_loss": 0.6802387899660681,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              127,
+              336
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9938697309876581
+    },
+    "improved": false,
+    "elapsed_seconds": 1446.7809999999881
+  },
+  {
+    "epoch": 12,
+    "training_loss": 0.13823772799999764,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.9074889867841409,
+        "balanced_accuracy": 0.907779236293693,
+        "roc_auc": 0.9723400583320824,
+        "f1": 0.9045059942124845,
+        "log_loss": 0.23715190497646765,
+        "confusion_matrix": [
+          [
+            1172,
+            67
+          ],
+          [
+            164,
+            1094
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.976897689768977,
+        "balanced_accuracy": 0.9770185072198495,
+        "roc_auc": 0.9963513369553639,
+        "f1": 0.9770992366412213,
+        "log_loss": 0.07815262624345963,
+        "confusion_matrix": [
+          [
+            440,
+            7
+          ],
+          [
+            14,
+            448
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.12315755088194545,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9896142433234422,
+          "balanced_accuracy": 0.9895599411728444,
+          "roc_auc": 0.9981110142400464,
+          "f1": 0.9897810218978103,
+          "log_loss": 0.03351434404094565,
+          "confusion_matrix": [
+            [
+              328,
+              5
+            ],
+            [
+              2,
+              339
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.9192546583850931,
+          "balanced_accuracy": 0.9318032786885246,
+          "roc_auc": 0.9824590163934426,
+          "f1": 0.9312169312169312,
+          "log_loss": 0.24433795407728862,
+          "confusion_matrix": [
+            [
+              60,
+              1
+            ],
+            [
+              12,
+              88
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9573170731707317,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9781931464174455,
+          "log_loss": 0.10723631525228362,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              157
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 0.96875,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9841269841269841,
+          "log_loss": 0.06240898721138644,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              31
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8823529411764706,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9375,
+          "log_loss": 0.2654783472460655,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              225
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.22639879745090727,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.010381857992110626,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9941348973607038,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9970588235294118,
+          "log_loss": 0.027610623465035566,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              339
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9467213114754098,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.14104827918093127,
+          "confusion_matrix": [
+            [
+              462,
+              26
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9454061251664447,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.14635275350882437,
+          "confusion_matrix": [
+            [
+              710,
+              41
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.7321814254859611,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8453865336658354,
+          "log_loss": 0.6830812196683834,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              124,
+              339
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9935233435444962
+    },
+    "improved": false,
+    "elapsed_seconds": 1582.5
+  },
+  {
+    "epoch": 13,
+    "training_loss": 0.13460321197635494,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.9090909090909091,
+        "balanced_accuracy": 0.9093812513553291,
+        "roc_auc": 0.9718511774842782,
+        "f1": 0.9061595700702769,
+        "log_loss": 0.24086528864246695,
+        "confusion_matrix": [
+          [
+            1174,
+            65
+          ],
+          [
+            162,
+            1096
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9801980198019802,
+        "balanced_accuracy": 0.980374211917836,
+        "roc_auc": 0.9959905865946135,
+        "f1": 0.9803063457330415,
+        "log_loss": 0.07713683651165601,
+        "confusion_matrix": [
+          [
+            443,
+            4
+          ],
+          [
+            14,
+            448
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.12109042990377628,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9940652818991098,
+          "balanced_accuracy": 0.9940292198356715,
+          "roc_auc": 0.9976310621471911,
+          "f1": 0.9941520467836257,
+          "log_loss": 0.03134352098620015,
+          "confusion_matrix": [
+            [
+              330,
+              3
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.9192546583850931,
+          "balanced_accuracy": 0.935,
+          "roc_auc": 0.9801639344262294,
+          "f1": 0.93048128342246,
+          "log_loss": 0.24864074181066437,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              13,
+              87
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9573170731707317,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9781931464174455,
+          "log_loss": 0.11501361755287645,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              157
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.040801571508607956,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              32
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8823529411764706,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9375,
+          "log_loss": 0.30511615155831107,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              225
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.17121896780097978,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.010381857992110626,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.025427037765320026,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9528688524590164,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.13285988838821264,
+          "confusion_matrix": [
+            [
+              465,
+              23
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9440745672436751,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.1481740564156916,
+          "confusion_matrix": [
+            [
+              709,
+              42
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.7321814254859611,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8453865336658354,
+          "log_loss": 0.6875385355350391,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              124,
+              339
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9925983321911401
+    },
+    "improved": false,
+    "elapsed_seconds": 1718.4379999999946
+  },
+  {
+    "epoch": 14,
+    "training_loss": 0.12725749703046554,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.9102923508209851,
+        "balanced_accuracy": 0.9105492403099582,
+        "roc_auc": 0.9732825333523241,
+        "f1": 0.9078189300411522,
+        "log_loss": 0.2376060006390421,
+        "confusion_matrix": [
+          [
+            1170,
+            69
+          ],
+          [
+            155,
+            1103
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9757975797579758,
+        "balanced_accuracy": 0.9758999389871873,
+        "roc_auc": 0.9957872105523112,
+        "f1": 0.9760348583877996,
+        "log_loss": 0.07752129850105394,
+        "confusion_matrix": [
+          [
+            439,
+            8
+          ],
+          [
+            14,
+            448
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.972972972972973,
+          "balanced_accuracy": 0.9811320754716981,
+          "roc_auc": 1.0,
+          "f1": 0.9545454545454546,
+          "log_loss": 0.12368824710425923,
+          "confusion_matrix": [
+            [
+              51,
+              2
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9896142433234422,
+          "balanced_accuracy": 0.9895247153311669,
+          "roc_auc": 0.9975958363055136,
+          "f1": 0.9898107714701602,
+          "log_loss": 0.03509603558503402,
+          "confusion_matrix": [
+            [
+              327,
+              6
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.9192546583850931,
+          "balanced_accuracy": 0.935,
+          "roc_auc": 0.9836065573770492,
+          "f1": 0.93048128342246,
+          "log_loss": 0.2339080873753411,
+          "confusion_matrix": [
+            [
+              61,
+              0
+            ],
+            [
+              13,
+              87
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9512195121951219,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.975,
+          "log_loss": 0.10276367835968062,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              156
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.033893489723047954,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              32
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8941176470588236,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9440993788819876,
+          "log_loss": 0.2828770456525749,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              27,
+              228
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.1111730124892385,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.011396447042008956,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.022664089882928624,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9508196721311475,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.1325503440122382,
+          "confusion_matrix": [
+            [
+              464,
+              24
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9400798934753661,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.1632295545579911,
+          "confusion_matrix": [
+            [
+              706,
+              45
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.7429805615550756,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8525402726146221,
+          "log_loss": 0.6652236318769627,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              119,
+              344
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9937341312275209
+    },
+    "improved": false,
+    "elapsed_seconds": 1854.4379999999946
+  },
+  {
+    "epoch": 15,
+    "training_loss": 0.1267693245463306,
+    "validation": {
+      "image": {
+        "samples": 2497,
+        "real": 1239,
+        "fake": 1258,
+        "accuracy": 0.908289947937525,
+        "balanced_accuracy": 0.9085497689685127,
+        "roc_auc": 0.9726075954889514,
+        "f1": 0.9057225195553725,
+        "log_loss": 0.23988717612699528,
+        "confusion_matrix": [
+          [
+            1168,
+            71
+          ],
+          [
+            158,
+            1100
+          ]
+        ]
+      },
+      "video": {
+        "samples": 909,
+        "real": 447,
+        "fake": 462,
+        "accuracy": 0.9746974697469747,
+        "balanced_accuracy": 0.9748176879049362,
+        "roc_auc": 0.9952424532961447,
+        "f1": 0.9749182115594329,
+        "log_loss": 0.07919242535927318,
+        "confusion_matrix": [
+          [
+            439,
+            8
+          ],
+          [
+            15,
+            447
+          ]
+        ]
+      },
+      "video_by_dataset": {
+        "celeb_df": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.9864864864864865,
+          "balanced_accuracy": 0.9905660377358491,
+          "roc_auc": 1.0,
+          "f1": 0.9767441860465116,
+          "log_loss": 0.12227269524213068,
+          "confusion_matrix": [
+            [
+              52,
+              1
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "deepguard_inswapper": {
+          "samples": 674,
+          "real": 333,
+          "fake": 341,
+          "accuracy": 0.9896142433234422,
+          "balanced_accuracy": 0.9895247153311669,
+          "roc_auc": 0.9966667547312709,
+          "f1": 0.9898107714701602,
+          "log_loss": 0.03656622649276595,
+          "confusion_matrix": [
+            [
+              327,
+              6
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "faceforensics": {
+          "samples": 161,
+          "real": 61,
+          "fake": 100,
+          "accuracy": 0.906832298136646,
+          "balanced_accuracy": 0.9218032786885246,
+          "roc_auc": 0.9822950819672132,
+          "f1": 0.9197860962566845,
+          "log_loss": 0.23783912141327573,
+          "confusion_matrix": [
+            [
+              60,
+              1
+            ],
+            [
+              14,
+              86
+            ]
+          ]
+        }
+      },
+      "image_by_method": {
+        "Celeb-synthesis": {
+          "samples": 164,
+          "real": 0,
+          "fake": 164,
+          "accuracy": 0.9512195121951219,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.975,
+          "log_loss": 0.11483548997484332,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              156
+            ]
+          ]
+        },
+        "DeepFakeDetection": {
+          "samples": 32,
+          "real": 0,
+          "fake": 32,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.03799128880823232,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              32
+            ]
+          ]
+        },
+        "Face2Face": {
+          "samples": 255,
+          "real": 0,
+          "fake": 255,
+          "accuracy": 0.8823529411764706,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9375,
+          "log_loss": 0.296461357437391,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              225
+            ]
+          ]
+        },
+        "FaceShifter": {
+          "samples": 2,
+          "real": 0,
+          "fake": 2,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.13168650542974086,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "NeuralTextures": {
+          "samples": 1,
+          "real": 0,
+          "fake": 1,
+          "accuracy": 1.0,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 1.0,
+          "log_loss": 0.012509570276173327,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "inswapper_128": {
+          "samples": 341,
+          "real": 0,
+          "fake": 341,
+          "accuracy": 0.9970674486803519,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.9985315712187959,
+          "log_loss": 0.026163853823974587,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              340
+            ]
+          ]
+        },
+        "original": {
+          "samples": 488,
+          "real": 488,
+          "fake": 0,
+          "accuracy": 0.9487704918032787,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.13474633194941932,
+          "confusion_matrix": [
+            [
+              463,
+              25
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "real": {
+          "samples": 751,
+          "real": 751,
+          "fake": 0,
+          "accuracy": 0.9387483355525965,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.0,
+          "log_loss": 0.16148135894374585,
+          "confusion_matrix": [
+            [
+              705,
+              46
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "unverified_overwritten_method": {
+          "samples": 463,
+          "real": 0,
+          "fake": 463,
+          "accuracy": 0.7429805615550756,
+          "balanced_accuracy": null,
+          "roc_auc": null,
+          "f1": 0.8525402726146221,
+          "log_loss": 0.6633378482757106,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              119,
+              344
+            ]
+          ]
+        }
+      },
+      "macro_video_auc": 0.9929872788994946
+    },
+    "improved": false,
+    "elapsed_seconds": 1989.9689999999828
+  }
+]

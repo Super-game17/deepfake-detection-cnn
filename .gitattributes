@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Model weights are binary; never normalise line endings
+*.pth binary
+*.onnx binary

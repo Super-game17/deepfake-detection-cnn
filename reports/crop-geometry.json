@@ -1,0 +1,36 @@
+{
+  "purpose": "Make app crops match the stored SCRFD training crops (SCRFD box + 10% margin per side).",
+  "training_crop_measurement": {
+    "sample": "3,000 stored SCRFD crops from exp_robust_v3 manifest, seed 1",
+    "yunet_box_fraction_of_crop_median": {
+      "width": 0.8071,
+      "height": 0.9032
+    },
+    "iqr_width": [
+      0.787,
+      0.826
+    ],
+    "iqr_height": [
+      0.889,
+      0.919
+    ]
+  },
+  "previous_app_rule": {
+    "margin_per_side": 0.1,
+    "yunet_box_fraction_of_crop": {
+      "width": 0.8333,
+      "height": 0.8333
+    }
+  },
+  "new_app_rule": {
+    "margin_x": 0.1005,
+    "margin_y": 0.087,
+    "redetected_fraction_on_full_photos": {
+      "width": 0.8041,
+      "height": 0.9128
+    },
+    "photos_checked": 496,
+    "photos": "first 800 public_deepguard originals, crops fully inside the image"
+  },
+  "haar_crops": "YuNet found a face (score >= 0.7) in only 84.7-96.5% of sampled Haar crops versus 100% of SCRFD crops; Haar crops are excluded from v8 training."
+}

@@ -1,0 +1,71 @@
+{
+  "selected_experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v3",
+  "candidates": [
+    {
+      "experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v1",
+      "model": "convnext_tiny",
+      "assessment": {
+        "eligible": false,
+        "checks": {
+          "strict_test_video_auc_at_least_0_90": true,
+          "strict_test_balanced_accuracy_at_least_0_80": true,
+          "strict_test_real_recall_at_least_0_80": true,
+          "strict_test_fake_recall_at_least_0_85": false,
+          "historical_balanced_accuracy_improves_by_0_005": true,
+          "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+          "historical_fake_recall_decreases_by_no_more_than_0_03": true
+        },
+        "reasons": [
+          "strict_test_fake_recall_at_least_0_85"
+        ],
+        "note": "These are promotion checks for this experiment, not a guarantee for unseen deepfakes.",
+        "updated_at": "2026-10-31T18:24:22.189824+00:00"
+      },
+      "validation_macro_auc": 0.9933606557377049,
+      "validation_balanced_accuracy": 0.9493982891112078
+    },
+    {
+      "experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v2",
+      "model": "resnet50",
+      "assessment": {
+        "eligible": true,
+        "checks": {
+          "strict_test_video_auc_at_least_0_90": true,
+          "strict_test_balanced_accuracy_at_least_0_80": true,
+          "strict_test_real_recall_at_least_0_80": true,
+          "strict_test_fake_recall_at_least_0_85": true,
+          "historical_balanced_accuracy_improves_by_0_005": true,
+          "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+          "historical_fake_recall_decreases_by_no_more_than_0_03": true
+        },
+        "reasons": [],
+        "note": "These are promotion checks for this experiment, not a guarantee for unseen deepfakes.",
+        "updated_at": "2026-10-31T18:24:22.189824+00:00"
+      },
+      "validation_macro_auc": 0.9926229508196721,
+      "validation_balanced_accuracy": 0.9328693634913731
+    },
+    {
+      "experiment": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_robust_v3",
+      "model": "ensemble",
+      "assessment": {
+        "eligible": true,
+        "checks": {
+          "strict_test_video_auc_at_least_0_90": true,
+          "strict_test_balanced_accuracy_at_least_0_80": true,
+          "strict_test_real_recall_at_least_0_80": true,
+          "strict_test_fake_recall_at_least_0_85": true,
+          "historical_balanced_accuracy_improves_by_0_005": true,
+          "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+          "historical_fake_recall_decreases_by_no_more_than_0_03": true
+        },
+        "reasons": [],
+        "note": "These are promotion checks for this experiment, not a guarantee for unseen deepfakes.",
+        "updated_at": "2026-10-31T18:24:22.189824+00:00"
+      },
+      "validation_macro_auc": 0.9949180327868852,
+      "validation_balanced_accuracy": 0.9493982891112078
+    }
+  ],
+  "note": "Candidates are ordered by validation after fixed held-out safety gates. Benchmarks were reused; this is not an independent blind replication."
+}
