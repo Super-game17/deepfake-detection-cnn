@@ -44,3 +44,12 @@ exp_gend_*/*.log
 
 # Local agent/tool state
 .omc/
+
+# v8 experiments: keep configs, histories and summaries; ignore bulky or volatile files
+exp_v8_*/manifest*.csv.gz
+exp_v8_*/*predictions.csv.gz
+exp_v8_*/status.json
+exp_v8_*/actor_folds.json
+
+# Shipped app model (FP16, under GitHub's 100 MB limit)
+!models/*.pth

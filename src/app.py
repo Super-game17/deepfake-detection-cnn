@@ -16,13 +16,13 @@ from src.app_runtime import ensure_inference_runtime
 
 # Refresh before binding function aliases: the server may predate the selected
 # checkpoint format even when Streamlit has rerun this entry point.
-INFERENCE_RUNTIME_VERSION = 2
+INFERENCE_RUNTIME_VERSION = 3
 ensure_inference_runtime(INFERENCE_RUNTIME_VERSION)
 
 from src.face_detector import create_face_detector
 from src.inference import MAX_FACES, crop_faces_bgr, gradcam_overlay, predict_faces
 from src.model_utils import DEFAULT_CHECKPOINT, configure_runtime, load_checkpoint
-from src.model_registry import active_checkpoint
+from src.model_registry import ensure_active_checkpoint, may_be_downloaded
 from src.prediction import summarize_prediction
 from src.video_inference import analyze_video_frames
 
@@ -34,7 +34,7 @@ VIDEO_MIME_TYPES = {".avi": "video/x-msvideo", ".mov": "video/quicktime", ".mp4"
 @st.cache_resource(show_spinner=False)
 def load_classifier(checkpoint_path, device_name, checkpoint_version=None):
     configure_runtime()
-    return load_checkpoint(checkpoint_path, torch.device(device_name))[0]
+    return load_checkpoint(checkpoint_path, torch.device(device_name), allow_pickle=not may_be_downloaded())[0]
 
 
 @st.cache_resource(show_spinner=False)
@@ -69,17 +69,48 @@ def convert_video_for_preview(video_bytes, suffix):
         return output_path.read_bytes()
 
 
-def show_verdict(fake_prob):
-    summary = summarize_prediction(float(fake_prob))
+def show_verdict(fake_prob, thresholds=(0.4, 0.6)):
+    low, high = thresholds
+    summary = summarize_prediction(float(fake_prob), low, high)
     st.metric("Manipulation score", f"{fake_prob:.1%}")
     getattr(st, summary.level)(summary.label)
     st.caption(summary.message)
-    st.caption("Model output, not a probability that the image is real or fake.")
+    st.caption(f"Calibrated model score. Uncertain between {low:.0%} and {high:.0%}. "
+               "A detector score is evidence, not proof.")
+
+
+def timeline_figure(people, high):
+    """Per-person score over time. Matplotlib avoids Streamlit's pyarrow charts."""
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib.figure import Figure
+
+    figure = Figure(figsize=(7, 2.6), dpi=110)
+    axis = figure.subplots()
+    for person in people:
+        axis.plot(person["times"], person["scores"], marker="o", markersize=3, linewidth=1.5,
+                  label=person.get("label", f"Person {person['id']}"))
+    axis.axhline(high, color="0.4", linestyle="--", linewidth=1)
+    axis.set_ylim(0, 1)
+    axis.set_xlabel("Time in video (s)")
+    axis.set_ylabel("Manipulation score")
+    axis.grid(alpha=0.3)
+    if len(people) > 1:
+        axis.legend(loc="upper right", fontsize=8, frameon=False)
+    figure.tight_layout()
+    return figure
+
+
+def model_thresholds(model, video=False):
+    """Uncertain-zone bounds from the checkpoint: face-level for images, and
+    bounds fitted on per-video mean scores for videos when the model has them."""
+    face = tuple(getattr(model, "decision_thresholds", (0.4, 0.6)))
+    return tuple(getattr(model, "video_decision_thresholds", face)) if video else face
 
 
 @st.fragment(run_every="15s")
 def training_status_panel():
-    paths = list(ROOT_DIR.glob("exp_robust_v*/status.json"))
+    paths = list(ROOT_DIR.glob("exp_*/status.json"))
     if not paths:
         return
     path = max(paths, key=lambda candidate: candidate.stat().st_mtime)
@@ -145,14 +176,17 @@ def image_panel(device_name, model_version, detector_backend="yunet"):
                     detector = load_detector(device_name, detector_backend)
                     crops, total = crop_faces_bgr(cv2.cvtColor(image_rgb, cv2.COLOR_RGB2BGR), detector)
                     detector_name = detector.name
+                thresholds = (0.4, 0.6)
                 if crops:
                     st.write("Scoring faces... First use may take longer while the classifier starts.")
                     model = load_classifier(CHECKPOINT_PATH, device_name, model_version)
                     probabilities = predict_faces(model, crops, device_name).tolist()
+                    thresholds = model_thresholds(model)
                 else:
                     probabilities = []
                 st.session_state.image_result = {
                     "key": key, "crops": crops, "total": total, "probabilities": probabilities,
+                    "thresholds": thresholds,
                     "detector": detector_name, "elapsed_seconds": time.perf_counter() - start,
                 }
                 status.update(label="Analysis complete", state="complete", expanded=False)
@@ -174,7 +208,7 @@ def image_panel(device_name, model_version, detector_backend="yunet"):
         face_preview.thumbnail((224, 280))
         left.image(face_preview, caption="Analyzed face", width="content")
         with right:
-            show_verdict(probability)
+            show_verdict(probability, result.get("thresholds", (0.4, 0.6)))
         show_heatmap(result, face, index, model_version, device_name)
 
 
@@ -218,7 +252,7 @@ def video_panel(device_name, model_version, detector_backend="yunet"):
                         progress_callback=lambda value, count: progress.progress(
                             value, text=f"Sampled {count} frames"),
                     )
-                result.update(key=key, detector=detector.name,
+                result.update(key=key, detector=detector.name, thresholds=model_thresholds(model, video=True),
                               elapsed_seconds=time.perf_counter() - start)
                 st.session_state.video_result = result
                 status.update(label="Analysis complete", state="complete", expanded=False)
@@ -231,10 +265,32 @@ def video_panel(device_name, model_version, detector_backend="yunet"):
     if result["fake_probability"] is None:
         st.warning("No usable face detected in the sampled frames.")
         return
-    show_verdict(result["fake_probability"])
-    st.write(f"Faces found in {result['frames']} of {result['sampled_frames']} sampled frames across the clip.")
+    thresholds = result.get("thresholds", (0.4, 0.6))
+    people = result.get("people", [])
+    st.subheader("Video verdict")
+    st.caption("Decided by the most suspicious person. Faces that could not be followed across sampled "
+               "frames are pooled; one face seen once never decides alone when other frames have faces.")
+    show_verdict(result["fake_probability"], thresholds)
+    st.write(f"Faces found in {result['frames']} of {result['sampled_frames']} sampled frames.")
+    if people:
+        st.subheader("Score timeline")
+        st.pyplot(timeline_figure(people, thresholds[1]), clear_figure=True)
+        st.caption(f"Dashed line: {thresholds[1]:.0%}. Scores above it look manipulated at that moment; "
+                   "sampling can miss short manipulations.")
+    for person in sorted(people, key=lambda item: item["fake_probability"], reverse=True):
+        label = person.get("label", f"Person {person['id']}")
+        if person["id"] == result.get("decisive_person"):
+            label += " (decides the verdict)"
+        elif not person.get("counts_for_verdict", True):
+            label += " (seen once; not used for the verdict)"
+        st.subheader(label)
+        left, right = st.columns([1, 2])
+        left.image(person["preview"], caption=f"Seen in {person['frames']} sampled frames", width=180)
+        with right:
+            show_verdict(person["fake_probability"], thresholds)
     face = result["best_crop"]
-    st.image(face, caption="Most decisive sampled face", width=224)
+    st.subheader("Explanation")
+    st.image(face, caption="Most suspicious moment of the deciding person", width=224)
     result["probabilities"] = [result["best_probability"]]
     show_heatmap(result, face, 0, model_version, device_name)
 
@@ -271,13 +327,14 @@ def main():
     with st.sidebar:
         training_status_panel()
     try:
-        CHECKPOINT_PATH = active_checkpoint()
+        with st.spinner("Preparing the classifier (first start downloads it once)..."):
+            CHECKPOINT_PATH = ensure_active_checkpoint()
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Could not open the selected classifier: {error}")
         return
     st.sidebar.caption("Prediction model: retrained" if CHECKPOINT_PATH != DEFAULT_CHECKPOINT else "Prediction model: original")
     if not CHECKPOINT_PATH.is_file():
-        st.error("Classifier missing. Restore exp_convnext/best_model.pth, then reload the app.")
+        st.error("Classifier missing. See README: Model file.")
         return
     info = CHECKPOINT_PATH.stat()
     model_version = (info.st_mtime_ns, info.st_size, INFERENCE_RUNTIME_VERSION)

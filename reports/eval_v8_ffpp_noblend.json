@@ -1,0 +1,1284 @@
+{
+  "checkpoint": "exp_v8_ffpp_noblend\\best_model.pth",
+  "checkpoint_sha256": "967f0f88929acaf4fe2e52ba927bf317ec367d81d70b7e5abe89f38919ff5e00",
+  "model": "convnext_tiny",
+  "manifest": "exp_v8_data\\manifest.csv.gz",
+  "threshold": 0.5,
+  "units": "video = mean crop score per source video; deepguard_inswapper units are single photos",
+  "partitions": {
+    "test": {
+      "by_dataset": {
+        "celeb_df": {
+          "image": {
+            "n_real": 361,
+            "n_fake": 136,
+            "auc": 0.6585057845853022,
+            "eer": 0.39014379990223236,
+            "balanced_accuracy": 0.6129521753299658,
+            "accuracy": 0.5875251509054326,
+            "precision_fake": 0.36254980079681276,
+            "recall_fake": 0.6691176470588235,
+            "recall_real": 0.556786703601108,
+            "f1_fake": 0.4702842377260982,
+            "confusion": [
+              [
+                201,
+                160
+              ],
+              [
+                45,
+                91
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.5099254783282562,
+                0.7615103665010329
+              ],
+              "balanced_accuracy": [
+                0.4896298588394177,
+                0.6963859599656889
+              ],
+              "recall_fake": [
+                0.4826102941176471,
+                0.7850868725868726
+              ],
+              "recall_real": [
+                0.46163980836236934,
+                0.6584758551307847
+              ]
+            }
+          },
+          "video": {
+            "n_real": 91,
+            "n_fake": 34,
+            "auc": 0.6974789915966386,
+            "eer": 0.38348416289592757,
+            "balanced_accuracy": 0.6331609566903684,
+            "accuracy": 0.6,
+            "precision_fake": 0.375,
+            "recall_fake": 0.7058823529411765,
+            "recall_real": 0.5604395604395604,
+            "f1_fake": 0.4897959183673469,
+            "confusion": [
+              [
+                51,
+                40
+              ],
+              [
+                10,
+                24
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.5047058823529412,
+                0.8091369047619048
+              ],
+              "balanced_accuracy": [
+                0.5108226495726496,
+                0.7397402597402598
+              ],
+              "recall_fake": [
+                0.5165277777777778,
+                0.8508687258687261
+              ],
+              "recall_real": [
+                0.43017667717889907,
+                0.7025
+              ]
+            },
+            "identity_groups": 36
+          }
+        },
+        "deepguard_inswapper": {
+          "image": {
+            "n_real": 541,
+            "n_fake": 552,
+            "auc": 0.822182485467063,
+            "eer": 0.25159895791475795,
+            "balanced_accuracy": 0.7477346700956361,
+            "accuracy": 0.747483989021043,
+            "precision_fake": 0.764367816091954,
+            "recall_fake": 0.7228260869565217,
+            "recall_real": 0.7726432532347505,
+            "f1_fake": 0.7430167597765364,
+            "confusion": [
+              [
+                418,
+                123
+              ],
+              [
+                153,
+                399
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.8037910319299104,
+                0.8414693355249223
+              ],
+              "balanced_accuracy": [
+                0.7265349814711715,
+                0.7700880630923128
+              ],
+              "recall_fake": [
+                0.6823509274243745,
+                0.7585025079020679
+              ],
+              "recall_real": [
+                0.7386733670741024,
+                0.8072333608219084
+              ]
+            }
+          },
+          "video": {
+            "n_real": 541,
+            "n_fake": 552,
+            "auc": 0.822182485467063,
+            "eer": 0.25159895791475795,
+            "balanced_accuracy": 0.7477346700956361,
+            "accuracy": 0.747483989021043,
+            "precision_fake": 0.764367816091954,
+            "recall_fake": 0.7228260869565217,
+            "recall_real": 0.7726432532347505,
+            "f1_fake": 0.7430167597765364,
+            "confusion": [
+              [
+                418,
+                123
+              ],
+              [
+                153,
+                399
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.8037910319299104,
+                0.8414693355249223
+              ],
+              "balanced_accuracy": [
+                0.7265349814711715,
+                0.7700880630923128
+              ],
+              "recall_fake": [
+                0.6823509274243745,
+                0.7585025079020679
+              ],
+              "recall_real": [
+                0.7386733670741024,
+                0.8072333608219084
+              ]
+            },
+            "identity_groups": 527
+          }
+        },
+        "faceforensics": {
+          "image": {
+            "n_real": 400,
+            "n_fake": 749,
+            "auc": 0.952049399198932,
+            "eer": 0.09748164218958609,
+            "balanced_accuracy": 0.8999198931909212,
+            "accuracy": 0.8938207136640557,
+            "precision_fake": 0.9536903039073806,
+            "recall_fake": 0.8798397863818425,
+            "recall_real": 0.92,
+            "f1_fake": 0.9152777777777777,
+            "confusion": [
+              [
+                368,
+                32
+              ],
+              [
+                90,
+                659
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.9280126093527535,
+                0.9711710084761913
+              ],
+              "balanced_accuracy": [
+                0.8705973589117458,
+                0.9265597147113315
+              ],
+              "recall_fake": [
+                0.8375447828034035,
+                0.9224980587506073
+              ],
+              "recall_real": [
+                0.8786875,
+                0.9525
+              ]
+            }
+          },
+          "video": {
+            "n_real": 100,
+            "n_fake": 201,
+            "auc": 0.969402985074627,
+            "eer": 0.06982587064676618,
+            "balanced_accuracy": 0.925273631840796,
+            "accuracy": 0.9136212624584718,
+            "precision_fake": 0.9781420765027322,
+            "recall_fake": 0.8905472636815921,
+            "recall_real": 0.96,
+            "f1_fake": 0.9322916666666666,
+            "confusion": [
+              [
+                96,
+                4
+              ],
+              [
+                22,
+                179
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.9512202048417132,
+                0.9856141148325358
+              ],
+              "balanced_accuracy": [
+                0.8914033071574896,
+                0.9524712494968662
+              ],
+              "recall_fake": [
+                0.8420768983268982,
+                0.9371875
+              ],
+              "recall_real": [
+                0.91,
+                0.99
+              ]
+            },
+            "identity_groups": 100
+          }
+        }
+      },
+      "by_method": {
+        "celeb_df/Celeb-synthesis": {
+          "fake_videos": 34,
+          "recall_fake": 0.7058823529411765,
+          "auc_vs_same_dataset_reals": 0.6974789915966386
+        },
+        "deepguard_inswapper/inswapper_128": {
+          "fake_videos": 552,
+          "recall_fake": 0.7228260869565217,
+          "auc_vs_same_dataset_reals": 0.822182485467063
+        },
+        "faceforensics/Deepfakes": {
+          "fake_videos": 1,
+          "recall_fake": 1.0,
+          "auc_vs_same_dataset_reals": 1.0
+        },
+        "faceforensics/Face2Face": {
+          "fake_videos": 48,
+          "recall_fake": 0.9791666666666666,
+          "auc_vs_same_dataset_reals": 0.9914583333333333
+        },
+        "faceforensics/FaceShifter": {
+          "fake_videos": 48,
+          "recall_fake": 0.9166666666666666,
+          "auc_vs_same_dataset_reals": 0.9795833333333333
+        },
+        "faceforensics/FaceSwap": {
+          "fake_videos": 3,
+          "recall_fake": 0.3333333333333333,
+          "auc_vs_same_dataset_reals": 0.6966666666666665
+        },
+        "faceforensics/NeuralTextures": {
+          "fake_videos": 95,
+          "recall_fake": 0.8421052631578947,
+          "auc_vs_same_dataset_reals": 0.9598947368421052
+        },
+        "faceforensics/unverified_overwritten_method": {
+          "fake_videos": 6,
+          "recall_fake": 1.0,
+          "auc_vs_same_dataset_reals": 0.9933333333333333
+        }
+      },
+      "macro_video_auc": 0.8296881540461095,
+      "skin_tone": {
+        "brown_or_dark (ITA<10)": {
+          "videos": 426,
+          "real": 209,
+          "fake": 217,
+          "n_real": 209,
+          "n_fake": 217,
+          "auc": 0.8068044010319053,
+          "eer": 0.27230833682446587,
+          "balanced_accuracy": 0.7354860758935462,
+          "accuracy": 0.7347417840375586,
+          "precision_fake": 0.7626262626262627,
+          "recall_fake": 0.695852534562212,
+          "recall_real": 0.7751196172248804,
+          "f1_fake": 0.727710843373494,
+          "confusion": [
+            [
+              162,
+              47
+            ],
+            [
+              66,
+              151
+            ]
+          ],
+          "ci95": {
+            "auc": [
+              0.771677405748161,
+              0.843542208136037
+            ],
+            "balanced_accuracy": [
+              0.6939917217812557,
+              0.7801708346500354
+            ],
+            "recall_fake": [
+              0.6321495399968813,
+              0.7522333173881846
+            ],
+            "recall_real": [
+              0.7152705757213137,
+              0.8420984455958548
+            ]
+          },
+          "too_small": false
+        },
+        "tan (10-28)": {
+          "videos": 261,
+          "real": 131,
+          "fake": 130,
+          "n_real": 131,
+          "n_fake": 130,
+          "auc": 0.8845566647093366,
+          "eer": 0.2222254844392249,
+          "balanced_accuracy": 0.7817087492660012,
+          "accuracy": 0.7816091954022989,
+          "precision_fake": 0.7664233576642335,
+          "recall_fake": 0.8076923076923077,
+          "recall_real": 0.7557251908396947,
+          "f1_fake": 0.7865168539325843,
+          "confusion": [
+            [
+              99,
+              32
+            ],
+            [
+              25,
+              105
+            ]
+          ],
+          "ci95": {
+            "auc": [
+              0.8412606215860838,
+              0.9172375578335493
+            ],
+            "balanced_accuracy": [
+              0.7304363505310955,
+              0.8329400081672049
+            ],
+            "recall_fake": [
+              0.7297071317458418,
+              0.8745324803149606
+            ],
+            "recall_real": [
+              0.6794057377049181,
+              0.8214359992437134
+            ]
+          },
+          "too_small": false
+        },
+        "intermediate (28-41)": {
+          "videos": 234,
+          "real": 103,
+          "fake": 131,
+          "n_real": 103,
+          "n_fake": 131,
+          "auc": 0.8761580078559251,
+          "eer": 0.20499518268731937,
+          "balanced_accuracy": 0.7911880234195509,
+          "accuracy": 0.7905982905982906,
+          "precision_fake": 0.8306451612903226,
+          "recall_fake": 0.7862595419847328,
+          "recall_real": 0.7961165048543689,
+          "f1_fake": 0.807843137254902,
+          "confusion": [
+            [
+              82,
+              21
+            ],
+            [
+              28,
+              103
+            ]
+          ],
+          "ci95": {
+            "auc": [
+              0.8287987743267583,
+              0.9142218282127509
+            ],
+            "balanced_accuracy": [
+              0.7311738750047548,
+              0.8460853075869292
+            ],
+            "recall_fake": [
+              0.7104877014418999,
+              0.8541577987230161
+            ],
+            "recall_real": [
+              0.7000082891246684,
+              0.8823993078919542
+            ]
+          },
+          "too_small": false
+        },
+        "light (ITA>41)": {
+          "videos": 558,
+          "real": 271,
+          "fake": 287,
+          "n_real": 271,
+          "n_fake": 287,
+          "auc": 0.8528871002995744,
+          "eer": 0.22937372230865166,
+          "balanced_accuracy": 0.773904881905962,
+          "accuracy": 0.7741935483870968,
+          "precision_fake": 0.7785467128027682,
+          "recall_fake": 0.7839721254355401,
+          "recall_real": 0.7638376383763837,
+          "f1_fake": 0.78125,
+          "confusion": [
+            [
+              207,
+              64
+            ],
+            [
+              62,
+              225
+            ]
+          ],
+          "ci95": {
+            "auc": [
+              0.8238425731867594,
+              0.8798360557625969
+            ],
+            "balanced_accuracy": [
+              0.7419582788433595,
+              0.8055483333238445
+            ],
+            "recall_fake": [
+              0.7322885572139304,
+              0.8316801948051948
+            ],
+            "recall_real": [
+              0.7158603052154955,
+              0.8147563833225597
+            ]
+          },
+          "too_small": false
+        }
+      }
+    },
+    "historical_test": {
+      "by_dataset": {
+        "celeb_df": {
+          "image": {
+            "n_real": 1060,
+            "n_fake": 4531,
+            "auc": 0.7312951033342634,
+            "eer": 0.33302896607438065,
+            "balanced_accuracy": 0.6705324535797421,
+            "accuracy": 0.7020211053478805,
+            "precision_fake": 0.8902206483247072,
+            "recall_fake": 0.7212535864047671,
+            "recall_real": 0.619811320754717,
+            "f1_fake": 0.7968788100463302,
+            "confusion": [
+              [
+                657,
+                403
+              ],
+              [
+                1263,
+                3268
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.6841674595309928,
+                0.770401138414388
+              ],
+              "balanced_accuracy": [
+                0.6312361463438049,
+                0.7045267988704857
+              ],
+              "recall_fake": [
+                0.6611650897474333,
+                0.7700805141397133
+              ],
+              "recall_real": [
+                0.5708158263305322,
+                0.6665453676858197
+              ]
+            }
+          },
+          "video": {
+            "n_real": 265,
+            "n_fake": 1133,
+            "auc": 0.7853819380838982,
+            "eer": 0.28316874552448834,
+            "balanced_accuracy": 0.7050875118653099,
+            "accuracy": 0.753934191702432,
+            "precision_fake": 0.8996960486322189,
+            "recall_fake": 0.7837599293909974,
+            "recall_real": 0.6264150943396226,
+            "f1_fake": 0.8377358490566038,
+            "confusion": [
+              [
+                166,
+                99
+              ],
+              [
+                245,
+                888
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.7312638682991552,
+                0.8301575801719363
+              ],
+              "balanced_accuracy": [
+                0.6632924517295962,
+                0.7463174147142232
+              ],
+              "recall_fake": [
+                0.7167566151696935,
+                0.8445385588933709
+              ],
+              "recall_real": [
+                0.5620516035871713,
+                0.6822023888741017
+              ]
+            },
+            "identity_groups": 144
+          }
+        },
+        "faceforensics": {
+          "image": {
+            "n_real": 344,
+            "n_fake": 723,
+            "auc": 0.9517715269066229,
+            "eer": 0.10772097848113478,
+            "balanced_accuracy": 0.9012814017819808,
+            "accuracy": 0.8940955951265229,
+            "precision_fake": 0.9593373493975904,
+            "recall_fake": 0.8810511756569848,
+            "recall_real": 0.9215116279069767,
+            "f1_fake": 0.9185291997116077,
+            "confusion": [
+              [
+                317,
+                27
+              ],
+              [
+                86,
+                637
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.9346768671087065,
+                0.9671502332401134
+              ],
+              "balanced_accuracy": [
+                0.8780763380874789,
+                0.9263095897836535
+              ],
+              "recall_fake": [
+                0.849392623217355,
+                0.915093355879659
+              ],
+              "recall_real": [
+                0.8821947674418604,
+                0.957921511627907
+              ]
+            }
+          },
+          "video": {
+            "n_real": 86,
+            "n_fake": 190,
+            "auc": 0.9574051407588738,
+            "eer": 0.08280293757649941,
+            "balanced_accuracy": 0.9246634026927785,
+            "accuracy": 0.9094202898550725,
+            "precision_fake": 0.9824561403508771,
+            "recall_fake": 0.8842105263157894,
+            "recall_real": 0.9651162790697675,
+            "f1_fake": 0.9307479224376731,
+            "confusion": [
+              [
+                83,
+                3
+              ],
+              [
+                22,
+                168
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.9381803648401001,
+                0.9764453205603405
+              ],
+              "balanced_accuracy": [
+                0.8956986848052627,
+                0.9505687061646363
+              ],
+              "recall_fake": [
+                0.845022577996716,
+                0.9224645466265577
+              ],
+              "recall_real": [
+                0.9302325581395349,
+                1.0
+              ]
+            },
+            "identity_groups": 86
+          }
+        }
+      },
+      "by_method": {
+        "celeb_df/Celeb-synthesis": {
+          "fake_videos": 1133,
+          "recall_fake": 0.7837599293909974,
+          "auc_vs_same_dataset_reals": 0.7853819380838982
+        },
+        "faceforensics/Deepfakes": {
+          "fake_videos": 3,
+          "recall_fake": 0.3333333333333333,
+          "auc_vs_same_dataset_reals": 0.7403100775193798
+        },
+        "faceforensics/Face2Face": {
+          "fake_videos": 43,
+          "recall_fake": 0.9767441860465116,
+          "auc_vs_same_dataset_reals": 0.9943212547322877
+        },
+        "faceforensics/FaceShifter": {
+          "fake_videos": 43,
+          "recall_fake": 0.9302325581395349,
+          "auc_vs_same_dataset_reals": 0.9881016765819362
+        },
+        "faceforensics/FaceSwap": {
+          "fake_videos": 3,
+          "recall_fake": 0.0,
+          "auc_vs_same_dataset_reals": 0.46899224806201545
+        },
+        "faceforensics/NeuralTextures": {
+          "fake_videos": 78,
+          "recall_fake": 0.8461538461538461,
+          "auc_vs_same_dataset_reals": 0.9463327370304114
+        },
+        "faceforensics/unverified_overwritten_method": {
+          "fake_videos": 20,
+          "recall_fake": 0.95,
+          "auc_vs_same_dataset_reals": 0.9610465116279069
+        }
+      },
+      "macro_video_auc": 0.8713935394213861
+    },
+    "val": {
+      "by_dataset": {
+        "celeb_df": {
+          "image": {
+            "n_real": 212,
+            "n_fake": 84,
+            "auc": 0.7451707097933514,
+            "eer": 0.3341194968553459,
+            "balanced_accuracy": 0.6781221922731356,
+            "accuracy": 0.6418918918918919,
+            "precision_fake": 0.4266666666666667,
+            "recall_fake": 0.7619047619047619,
+            "recall_real": 0.5943396226415094,
+            "f1_fake": 0.5470085470085471,
+            "confusion": [
+              [
+                126,
+                86
+              ],
+              [
+                20,
+                64
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.671234327779139,
+                0.8232314311594202
+              ],
+              "balanced_accuracy": [
+                0.6191259889535752,
+                0.7583333333333333
+              ],
+              "recall_fake": [
+                0.6428571428571429,
+                0.8595238095238094
+              ],
+              "recall_real": [
+                0.46150512214342004,
+                0.7011612021857923
+              ]
+            }
+          },
+          "video": {
+            "n_real": 53,
+            "n_fake": 21,
+            "auc": 0.8059299191374663,
+            "eer": 0.284366576819407,
+            "balanced_accuracy": 0.7304582210242587,
+            "accuracy": 0.6756756756756757,
+            "precision_fake": 0.46153846153846156,
+            "recall_fake": 0.8571428571428571,
+            "recall_real": 0.6037735849056604,
+            "f1_fake": 0.6,
+            "confusion": [
+              [
+                32,
+                21
+              ],
+              [
+                3,
+                18
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.7313736490388583,
+                0.9095833333333333
+              ],
+              "balanced_accuracy": [
+                0.6279756110750595,
+                0.867719298245614
+              ],
+              "recall_fake": [
+                0.7142857142857143,
+                1.0
+              ],
+              "recall_real": [
+                0.4,
+                0.7801570897064903
+              ]
+            },
+            "identity_groups": 19
+          }
+        },
+        "deepguard_inswapper": {
+          "image": {
+            "n_real": 333,
+            "n_fake": 341,
+            "auc": 0.836798675508353,
+            "eer": 0.24035472422569198,
+            "balanced_accuracy": 0.7509532993403961,
+            "accuracy": 0.7507418397626113,
+            "precision_fake": 0.764525993883792,
+            "recall_fake": 0.7331378299120235,
+            "recall_real": 0.7687687687687688,
+            "f1_fake": 0.7485029940119761,
+            "confusion": [
+              [
+                256,
+                77
+              ],
+              [
+                91,
+                250
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.8146433729185283,
+                0.8605229120698528
+              ],
+              "balanced_accuracy": [
+                0.7255540887914604,
+                0.7787567525796906
+              ],
+              "recall_fake": [
+                0.6868366500829187,
+                0.7766685279274363
+              ],
+              "recall_real": [
+                0.727671137015909,
+                0.8137167492936723
+              ]
+            }
+          },
+          "video": {
+            "n_real": 333,
+            "n_fake": 341,
+            "auc": 0.836798675508353,
+            "eer": 0.24035472422569198,
+            "balanced_accuracy": 0.7509532993403961,
+            "accuracy": 0.7507418397626113,
+            "precision_fake": 0.764525993883792,
+            "recall_fake": 0.7331378299120235,
+            "recall_real": 0.7687687687687688,
+            "f1_fake": 0.7485029940119761,
+            "confusion": [
+              [
+                256,
+                77
+              ],
+              [
+                91,
+                250
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.8146433729185283,
+                0.8605229120698528
+              ],
+              "balanced_accuracy": [
+                0.7255540887914604,
+                0.7787567525796906
+              ],
+              "recall_fake": [
+                0.6868366500829187,
+                0.7766685279274363
+              ],
+              "recall_real": [
+                0.727671137015909,
+                0.8137167492936723
+              ]
+            },
+            "identity_groups": 321
+          }
+        },
+        "faceforensics": {
+          "image": {
+            "n_real": 244,
+            "n_fake": 499,
+            "auc": 0.9675827063963993,
+            "eer": 0.10233171260553894,
+            "balanced_accuracy": 0.9052243831926148,
+            "accuracy": 0.8909825033647375,
+            "precision_fake": 0.9707207207207207,
+            "recall_fake": 0.8637274549098196,
+            "recall_real": 0.9467213114754098,
+            "f1_fake": 0.9141039236479321,
+            "confusion": [
+              [
+                231,
+                13
+              ],
+              [
+                68,
+                431
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.947168041227955,
+                0.9829908607510801
+              ],
+              "balanced_accuracy": [
+                0.8749011536354923,
+                0.9351631540306606
+              ],
+              "recall_fake": [
+                0.8103498692720518,
+                0.9134316308722038
+              ],
+              "recall_real": [
+                0.9107142857142857,
+                0.9788135593220338
+              ]
+            }
+          },
+          "video": {
+            "n_real": 61,
+            "n_fake": 131,
+            "auc": 0.9767238142910775,
+            "eer": 0.08296833938180453,
+            "balanced_accuracy": 0.9105243398823677,
+            "accuracy": 0.8958333333333334,
+            "precision_fake": 0.9743589743589743,
+            "recall_fake": 0.8702290076335878,
+            "recall_real": 0.9508196721311475,
+            "f1_fake": 0.9193548387096774,
+            "confusion": [
+              [
+                58,
+                3
+              ],
+              [
+                17,
+                114
+              ]
+            ],
+            "ci95": {
+              "auc": [
+                0.9570571943743238,
+                0.9917799730635191
+              ],
+              "balanced_accuracy": [
+                0.8648923021311754,
+                0.9479947176796306
+              ],
+              "recall_fake": [
+                0.8068052738336714,
+                0.9261373113958602
+              ],
+              "recall_real": [
+                0.8907599431818182,
+                1.0
+              ]
+            },
+            "identity_groups": 74
+          }
+        }
+      },
+      "by_method": {
+        "celeb_df/Celeb-synthesis": {
+          "fake_videos": 21,
+          "recall_fake": 0.8571428571428571,
+          "auc_vs_same_dataset_reals": 0.8059299191374663
+        },
+        "deepguard_inswapper/inswapper_128": {
+          "fake_videos": 341,
+          "recall_fake": 0.7331378299120235,
+          "auc_vs_same_dataset_reals": 0.836798675508353
+        },
+        "faceforensics/Deepfakes": {
+          "fake_videos": 1,
+          "recall_fake": 1.0,
+          "auc_vs_same_dataset_reals": 0.9836065573770492
+        },
+        "faceforensics/Face2Face": {
+          "fake_videos": 35,
+          "recall_fake": 0.8857142857142857,
+          "auc_vs_same_dataset_reals": 0.9925058548009368
+        },
+        "faceforensics/FaceShifter": {
+          "fake_videos": 32,
+          "recall_fake": 0.96875,
+          "auc_vs_same_dataset_reals": 0.9959016393442623
+        },
+        "faceforensics/FaceSwap": {
+          "fake_videos": 2,
+          "recall_fake": 0.0,
+          "auc_vs_same_dataset_reals": 0.5655737704918032
+        },
+        "faceforensics/NeuralTextures": {
+          "fake_videos": 54,
+          "recall_fake": 0.8333333333333334,
+          "auc_vs_same_dataset_reals": 0.9690346083788708
+        },
+        "faceforensics/unverified_overwritten_method": {
+          "fake_videos": 7,
+          "recall_fake": 0.8571428571428571,
+          "auc_vs_same_dataset_reals": 0.9859484777517564
+        }
+      },
+      "macro_video_auc": 0.8731508029789655
+    }
+  },
+  "robustness": {
+    "clean": {
+      "celeb_df": {
+        "auc": 0.6974789915966386,
+        "balanced_accuracy": 0.6331609566903684,
+        "recall_fake": 0.7058823529411765,
+        "recall_real": 0.5604395604395604
+      },
+      "deepguard_inswapper": {
+        "auc": 0.822182485467063,
+        "balanced_accuracy": 0.7477346700956361,
+        "recall_fake": 0.7228260869565217,
+        "recall_real": 0.7726432532347505
+      },
+      "faceforensics": {
+        "auc": 0.969402985074627,
+        "balanced_accuracy": 0.925273631840796,
+        "recall_fake": 0.8905472636815921,
+        "recall_real": 0.96
+      }
+    },
+    "jpeg_q50": {
+      "celeb_df": {
+        "auc": 0.6480284421460892,
+        "balanced_accuracy": 0.6202327084680026,
+        "recall_fake": 0.6470588235294118,
+        "recall_real": 0.5934065934065934
+      },
+      "deepguard_inswapper": {
+        "auc": 0.8228756462803718,
+        "balanced_accuracy": 0.7314085563502907,
+        "recall_fake": 0.6014492753623188,
+        "recall_real": 0.8613678373382625
+      },
+      "faceforensics": {
+        "auc": 0.9327363184079602,
+        "balanced_accuracy": 0.8830099502487563,
+        "recall_fake": 0.7960199004975125,
+        "recall_real": 0.97
+      }
+    },
+    "jpeg_q30": {
+      "celeb_df": {
+        "auc": 0.6127989657401423,
+        "balanced_accuracy": 0.5282805429864253,
+        "recall_fake": 0.4411764705882353,
+        "recall_real": 0.6153846153846154
+      },
+      "deepguard_inswapper": {
+        "auc": 0.8129202496718367,
+        "balanced_accuracy": 0.7025888049505746,
+        "recall_fake": 0.5271739130434783,
+        "recall_real": 0.878003696857671
+      },
+      "faceforensics": {
+        "auc": 0.9092537313432837,
+        "balanced_accuracy": 0.8282835820895522,
+        "recall_fake": 0.6865671641791045,
+        "recall_real": 0.97
+      }
+    },
+    "downscale_64px": {
+      "celeb_df": {
+        "auc": 0.6380090497737557,
+        "balanced_accuracy": 0.6022947640594699,
+        "recall_fake": 0.8529411764705882,
+        "recall_real": 0.3516483516483517
+      },
+      "deepguard_inswapper": {
+        "auc": 0.6792975970425138,
+        "balanced_accuracy": 0.6046723057140562,
+        "recall_fake": 0.8858695652173914,
+        "recall_real": 0.3234750462107209
+      },
+      "faceforensics": {
+        "auc": 0.851044776119403,
+        "balanced_accuracy": 0.6550497512437811,
+        "recall_fake": 0.9800995024875622,
+        "recall_real": 0.33
+      }
+    },
+    "downscale_32px": {
+      "celeb_df": {
+        "auc": 0.5678733031674208,
+        "balanced_accuracy": 0.5082417582417582,
+        "recall_fake": 0.5,
+        "recall_real": 0.5164835164835165
+      },
+      "deepguard_inswapper": {
+        "auc": 0.5600337539178655,
+        "balanced_accuracy": 0.5442049077125023,
+        "recall_fake": 0.7427536231884058,
+        "recall_real": 0.3456561922365989
+      },
+      "faceforensics": {
+        "auc": 0.7004477611940298,
+        "balanced_accuracy": 0.5853233830845771,
+        "recall_fake": 0.8706467661691543,
+        "recall_real": 0.3
+      }
+    },
+    "blur_sigma2": {
+      "celeb_df": {
+        "auc": 0.62120232708468,
+        "balanced_accuracy": 0.5528442146089205,
+        "recall_fake": 0.8529411764705882,
+        "recall_real": 0.25274725274725274
+      },
+      "deepguard_inswapper": {
+        "auc": 0.5896019180797771,
+        "balanced_accuracy": 0.5339163251091645,
+        "recall_fake": 0.9365942028985508,
+        "recall_real": 0.13123844731977818
+      },
+      "faceforensics": {
+        "auc": 0.7592537313432836,
+        "balanced_accuracy": 0.5750248756218905,
+        "recall_fake": 0.9900497512437811,
+        "recall_real": 0.16
+      }
+    },
+    "noise_std8": {
+      "celeb_df": {
+        "auc": 0.6173238526179702,
+        "balanced_accuracy": 0.5780542986425339,
+        "recall_fake": 0.6176470588235294,
+        "recall_real": 0.5384615384615384
+      },
+      "deepguard_inswapper": {
+        "auc": 0.7917537303437007,
+        "balanced_accuracy": 0.7152917302901229,
+        "recall_fake": 0.6413043478260869,
+        "recall_real": 0.789279112754159
+      },
+      "faceforensics": {
+        "auc": 0.8991542288557214,
+        "balanced_accuracy": 0.8306218905472638,
+        "recall_fake": 0.7512437810945274,
+        "recall_real": 0.91
+      }
+    },
+    "reupload_resize_jpeg": {
+      "celeb_df": {
+        "auc": 0.5904977375565611,
+        "balanced_accuracy": 0.5636716224951519,
+        "recall_fake": 0.7647058823529411,
+        "recall_real": 0.3626373626373626
+      },
+      "deepguard_inswapper": {
+        "auc": 0.6758585817996732,
+        "balanced_accuracy": 0.5987921589113022,
+        "recall_fake": 0.8278985507246377,
+        "recall_real": 0.36968576709796674
+      },
+      "faceforensics": {
+        "auc": 0.8590049751243781,
+        "balanced_accuracy": 0.6600995024875622,
+        "recall_fake": 0.9601990049751243,
+        "recall_real": 0.36
+      }
+    },
+    "screenshot_like": {
+      "celeb_df": {
+        "auc": 0.6948933419521655,
+        "balanced_accuracy": 0.6512605042016807,
+        "recall_fake": 0.5882352941176471,
+        "recall_real": 0.7142857142857143
+      },
+      "deepguard_inswapper": {
+        "auc": 0.7468523132149267,
+        "balanced_accuracy": 0.6966450346915267,
+        "recall_fake": 0.7481884057971014,
+        "recall_real": 0.6451016635859519
+      },
+      "faceforensics": {
+        "auc": 0.9692537313432836,
+        "balanced_accuracy": 0.9203482587064676,
+        "recall_fake": 0.8606965174129353,
+        "recall_real": 0.98
+      }
+    }
+  },
+  "regression_cases": {
+    "movie-face-swap.jpg": [
+      {
+        "label": "original",
+        "score": 0.06553590297698975
+      },
+      {
+        "label": "manipulated",
+        "score": 0.8016055226325989
+      }
+    ]
+  },
+  "validation_decision_thresholds": {
+    "low": 0.0505,
+    "high": 0.9,
+    "target_precision": 0.9,
+    "met": {
+      "low": true,
+      "high": false
+    },
+    "rule": "widest per-dataset bounds; each dataset reaches the target on each side (class-balanced prior)",
+    "per_dataset": {
+      "celeb_df": {
+        "low": 0.1519,
+        "high": 0.9,
+        "target_precision": 0.9,
+        "low_precision": 0.9190839694656489,
+        "high_precision": null,
+        "met": {
+          "low": true,
+          "high": false
+        },
+        "units": 296,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "deepguard_inswapper": {
+        "low": 0.0505,
+        "high": 0.8962,
+        "target_precision": 0.9,
+        "low_precision": 0.9043293774448053,
+        "high_precision": 0.9003288271830471,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 674,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "faceforensics": {
+        "low": 0.2325,
+        "high": 0.5302,
+        "target_precision": 0.9,
+        "low_precision": 0.900975666318806,
+        "high_precision": 0.9418993112466525,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 743,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      }
+    }
+  },
+  "validation_video_decision_thresholds": {
+    "low": 0.0505,
+    "high": 0.9328,
+    "target_precision": 0.9,
+    "met": {
+      "low": true,
+      "high": true
+    },
+    "rule": "widest per-dataset bounds; each dataset reaches the target on each side (class-balanced prior)",
+    "per_dataset": {
+      "celeb_df": {
+        "low": 0.2987,
+        "high": 0.9328,
+        "target_precision": 0.9,
+        "low_precision": 0.9048473967684023,
+        "high_precision": 0.9098712446351932,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 74,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "deepguard_inswapper": {
+        "low": 0.0505,
+        "high": 0.8962,
+        "target_precision": 0.9,
+        "low_precision": 0.9043293774448053,
+        "high_precision": 0.9003288271830471,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 674,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      },
+      "faceforensics": {
+        "low": 0.4528,
+        "high": 0.5096,
+        "target_precision": 0.9,
+        "low_precision": 0.9054939816470027,
+        "high_precision": 0.9465087790935075,
+        "met": {
+          "low": true,
+          "high": true
+        },
+        "units": 192,
+        "rule": "class-balanced prior; scores <= low are Likely real, scores >= high Likely fake"
+      }
+    }
+  }
+}

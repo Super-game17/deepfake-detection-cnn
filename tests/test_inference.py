@@ -28,12 +28,25 @@ class MeanClassifier(torch.nn.Module):
 
 class InferenceTests(unittest.TestCase):
     def test_preprocessing_matches_training_transform(self):
+        # 224 crops (how training crops are stored) and upscaled small faces use
+        # the evaluation transform; larger faces are shrunk with area
+        # interpolation, the filter used when the training crops were exported.
         from src.augmentations import get_eval_transform
         transform = get_eval_transform()
         rng = np.random.default_rng(42)
-        for shape in [(80, 120, 3), (1000, 500, 3), (224, 224, 3)]:
+        for shape in [(80, 120, 3), (224, 224, 3)]:
             image = rng.integers(0, 256, shape, dtype=np.uint8)
             torch.testing.assert_close(to_tensor(image), transform(image=image)["image"], rtol=1e-5, atol=1e-6)
+        image = rng.integers(0, 256, (1000, 500, 3), dtype=np.uint8)
+        area = cv2.resize(image, (224, 224), interpolation=cv2.INTER_AREA)
+        torch.testing.assert_close(to_tensor(image), transform(image=area)["image"], rtol=1e-5, atol=1e-6)
+
+    def test_crop_margins_follow_training_geometry(self):
+        from src.inference import CROP_MARGIN_X, CROP_MARGIN_Y, face_crop_box
+        left, top, right, bottom = face_crop_box((100, 100, 200, 300), 1000, 1000)
+        self.assertEqual((left, right), (round(100 - 100 * CROP_MARGIN_X), round(200 + 100 * CROP_MARGIN_X)))
+        self.assertEqual((top, bottom), (round(100 - 200 * CROP_MARGIN_Y), round(300 + 200 * CROP_MARGIN_Y)))
+        self.assertEqual(face_crop_box((-50, -50, 40, 40), 100, 100)[:2], (0, 0))
 
     def test_empty_faces_do_not_invoke_classifier(self):
         model = MeanClassifier()
@@ -76,32 +89,81 @@ class InferenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sample_frame_indices(10, max_frames=0)
 
-    def test_video_averages_per_frame_and_bounds_batches(self):
+    def test_video_scores_each_face_track_and_bounds_batches(self):
         class Capture:
             def __init__(self):
                 self.index = 0
                 self.released = False
             def isOpened(self): return True
-            def get(self, _): return 2
+            def get(self, _): return 3
             def read(self):
                 self.index += 1
                 return True, np.full((80, 80, 3), self.index, dtype=np.uint8)
             def release(self): self.released = True
         capture = Capture()
         black, white = np.zeros((80, 80, 3), np.uint8), np.full((80, 80, 3), 255, np.uint8)
+        left, right = (0, 0, 100, 100), (400, 0, 500, 100)
         model = MeanClassifier()
         updates = []
+        detections = [([black], [left], 1), ([black, white], [left, right], 2), ([black, white], [(5, 0, 105, 100), right], 2)]
         with patch("src.video_inference.cv2.VideoCapture", return_value=capture), \
-             patch("src.video_inference.crop_faces_bgr", side_effect=[([black], 1), ([white, white], 2)]):
-            result = analyze_video_frames("sample.mp4", model, None, "cpu", max_frames=2,
+             patch("src.video_inference.detect_faces", side_effect=detections):
+            result = analyze_video_frames("sample.mp4", model, None, "cpu", max_frames=3,
                                           frame_interval=1, batch_size=2,
                                           progress_callback=lambda *values: updates.append(values))
-        expected = predict_faces(model, [black, white], "cpu").mean()
-        self.assertAlmostEqual(result["fake_probability"], float(expected), places=6)
-        self.assertEqual(result["frames"], 2)
+        black_score = float(predict_faces(model, [black], "cpu")[0])
+        white_score = float(predict_faces(model, [white], "cpu")[0])
+        people = {person["id"]: person for person in result["people"]}
+        self.assertEqual(sorted((person["frames"] for person in people.values())), [2, 3])
+        # The face that looks most manipulated decides the video; it is not averaged with the others.
+        self.assertAlmostEqual(result["fake_probability"], max(black_score, white_score), places=6)
+        self.assertEqual(result["frames"], 3)
         self.assertTrue(capture.released)
         self.assertTrue(all(size <= 2 for size in model.batch_sizes))
         self.assertEqual(updates[-1][0], 1.0)
+
+    def test_moving_single_person_is_one_track_not_max_of_crops(self):
+        capture = SimpleNamespace(isOpened=lambda: True, get=lambda _: 4, release=lambda: None,
+                                  read=lambda: (True, np.zeros((80, 80, 3), np.uint8)))
+        shades = [np.full((80, 80, 3), value, np.uint8) for value in (0, 40, 80, 255)]
+        # The face jumps far between samples, so boxes never match.
+        detections = [([shade], [(300 * i, 0, 300 * i + 100, 100)], 1) for i, shade in enumerate(shades)]
+        model = MeanClassifier()
+        with patch("src.video_inference.cv2.VideoCapture", return_value=capture), \
+             patch("src.video_inference.detect_faces", side_effect=detections):
+            result = analyze_video_frames("sample.mp4", model, None, "cpu", max_frames=4, frame_interval=1)
+        self.assertEqual(len(result["people"]), 1)
+        expected = float(predict_faces(model, shades, "cpu").mean())
+        self.assertAlmostEqual(result["fake_probability"], expected, places=6)
+
+    def test_faces_seen_once_are_pooled_not_dropped(self):
+        capture = SimpleNamespace(isOpened=lambda: True, get=lambda _: 3, release=lambda: None,
+                                  read=lambda: (True, np.zeros((80, 80, 3), np.uint8)))
+        black, white = np.zeros((80, 80, 3), np.uint8), np.full((80, 80, 3), 255, np.uint8)
+        anchor = (0, 0, 100, 100)
+        # A steady face plus a second face that appears at a new place in each frame.
+        detections = [([black, white], [anchor, (400 + 300 * i, 0, 500 + 300 * i, 100)], 2) for i in range(3)]
+        model = MeanClassifier()
+        with patch("src.video_inference.cv2.VideoCapture", return_value=capture), \
+             patch("src.video_inference.detect_faces", side_effect=detections):
+            result = analyze_video_frames("sample.mp4", model, None, "cpu", max_frames=3, frame_interval=1)
+        pooled = next(person for person in result["people"] if person["label"] == "Faces seen only once")
+        self.assertEqual(pooled["frames"], 3)
+        self.assertTrue(pooled["counts_for_verdict"])
+        self.assertAlmostEqual(result["fake_probability"], float(predict_faces(model, [white], "cpu")[0]), places=6)
+
+    def test_single_frame_face_does_not_decide_when_others_are_tracked(self):
+        capture = SimpleNamespace(isOpened=lambda: True, get=lambda _: 3, release=lambda: None,
+                                  read=lambda: (True, np.zeros((80, 80, 3), np.uint8)))
+        black, white = np.zeros((80, 80, 3), np.uint8), np.full((80, 80, 3), 255, np.uint8)
+        steady = (0, 0, 100, 100)
+        detections = [([black], [steady], 1), ([black, white], [steady, (400, 0, 500, 100)], 2), ([black], [steady], 1)]
+        model = MeanClassifier()
+        with patch("src.video_inference.cv2.VideoCapture", return_value=capture), \
+             patch("src.video_inference.detect_faces", side_effect=detections):
+            result = analyze_video_frames("sample.mp4", model, None, "cpu", max_frames=3, frame_interval=1)
+        self.assertAlmostEqual(result["fake_probability"], float(predict_faces(model, [black], "cpu")[0]), places=6)
+        self.assertEqual(len(result["people"]), 2)
 
     def test_video_without_faces_returns_no_score(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -123,7 +185,7 @@ class InferenceTests(unittest.TestCase):
                                   read=lambda: (True, np.zeros((80, 80, 3), np.uint8)),
                                   release=unittest.mock.Mock())
         with patch("src.video_inference.cv2.VideoCapture", return_value=capture), \
-             patch("src.video_inference.crop_faces_bgr", side_effect=RuntimeError("detector failed")):
+             patch("src.video_inference.detect_faces", side_effect=RuntimeError("detector failed")):
             with self.assertRaisesRegex(RuntimeError, "detector failed"):
                 analyze_video_frames("sample.mp4", MeanClassifier(), None, "cpu")
         capture.release.assert_called_once()

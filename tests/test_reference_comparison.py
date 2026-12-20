@@ -89,7 +89,7 @@ class ComparisonUITests(unittest.TestCase):
         self.enterContext(patch("src.app.st.file_uploader", return_value=upload))
         self.enterContext(patch("src.app.load_detector", return_value=detector()))
         self.classifier = self.enterContext(patch("src.app.load_classifier"))
-        self.registry = self.enterContext(patch("src.app.active_checkpoint", side_effect=ValueError("No weights")))
+        self.registry = self.enterContext(patch("src.app.ensure_active_checkpoint", side_effect=ValueError("No weights")))
         self.app = AppTest.from_string("from src.app import main\nmain()", default_timeout=15).run()
         self.app.radio[0].set_value("Compare versions").run()
         next(item for item in self.app.radio if item.label == "Comparison layout").set_value("Side-by-side image").run()

@@ -1,5 +1,5 @@
 # Optional published detector comparison; no training dependencies are imported by the app.
--r requirements-app.txt
+-r requirements.txt
 transformers==4.56.2
 safetensors==0.6.2
 pandas>=2.2

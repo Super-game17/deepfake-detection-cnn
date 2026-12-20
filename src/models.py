@@ -4,7 +4,7 @@ import torch
 from torch import nn
 from torchvision import models
 
-INFERENCE_RUNTIME_VERSION = 2
+INFERENCE_RUNTIME_VERSION = 3
 
 
 def build_model(model_name: str, pretrained: bool = True, num_classes: int = 1) -> nn.Module:

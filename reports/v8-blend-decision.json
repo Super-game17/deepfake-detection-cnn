@@ -1,0 +1,6 @@
+{
+  "rule": "mean video AUC on Celeb-DF + InSwapper validation (unseen by FF++-only runs); ties keep blends",
+  "with_blends": 0.9007884108310158,
+  "without_blends": 0.8213642973229096,
+  "chosen_synthetic_probability": 0.15
+}

@@ -7,18 +7,26 @@ from src.prediction import summarize_prediction
 
 
 class PredictionTests(unittest.TestCase):
-    def test_low_score_never_verifies_authenticity(self):
-        for score in [0.0, 0.008, 0.1, 0.323]:
+    def test_low_score_is_likely_real_but_never_proof(self):
+        for score in [0.0, 0.008, 0.1, 0.323, 0.4]:
             summary = summarize_prediction(score)
-            self.assertEqual(summary.label, "Authenticity unverified")
-            self.assertEqual(summary.level, "warning")
+            self.assertEqual(summary.label, "Likely real")
+            self.assertIn("can still miss", summary.message)
+            self.assertIn("not proof", summary.message)
 
-    def test_decision_boundary_is_inconclusive(self):
-        for score in [0.4, 0.5, 0.6]:
-            self.assertEqual(summarize_prediction(score).label, "Inconclusive")
+    def test_decision_boundary_is_uncertain(self):
+        for score in [0.41, 0.5, 0.59]:
+            self.assertEqual(summarize_prediction(score).label, "Uncertain")
 
-    def test_high_score_is_a_suspicion(self):
-        self.assertEqual(summarize_prediction(0.99).label, "Manipulation suspected")
+    def test_high_score_is_likely_fake(self):
+        self.assertEqual(summarize_prediction(0.6).label, "Likely fake")
+        self.assertEqual(summarize_prediction(0.99).level, "error")
+
+    def test_checkpoint_bounds_move_the_uncertain_zone(self):
+        self.assertEqual(summarize_prediction(0.3, low=0.2, high=0.7).label, "Uncertain")
+        self.assertEqual(summarize_prediction(0.75, low=0.2, high=0.7).label, "Likely fake")
+        with self.assertRaises(ValueError):
+            summarize_prediction(0.5, low=0.6, high=0.7)
 
     def test_invalid_scores_are_rejected(self):
         for score in [-1, 2, float("nan"), float("inf")]:

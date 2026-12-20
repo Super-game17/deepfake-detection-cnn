@@ -29,7 +29,7 @@ from src.inference import to_tensor
 from src.model_utils import DEFAULT_CHECKPOINT, ROOT_DIR, load_checkpoint
 from src.models import build_model
 from src.robust_augmentations import local_face_blend, training_transform
-from src.training_data import (assert_disjoint_splits, balanced_sample_weights,
+from src.training_data import (UNVERIFIED_METHOD, assert_disjoint_splits, balanced_sample_weights,
                                prepare_manifest, verify_manifest_images)
 
 
@@ -163,7 +163,8 @@ def evaluate_logits(model, loader, frame, device, amp_dtype):
             batch = batch.to(device, non_blocking=True)
             if device.type == "cuda":
                 batch = batch.contiguous(memory_format=torch.channels_last)
-            context = torch.autocast("cuda", dtype=amp_dtype) if device.type == "cuda" else nullcontext()
+            use_amp = device.type == "cuda" and amp_dtype is not None
+            context = torch.autocast("cuda", dtype=amp_dtype) if use_amp else nullcontext()
             with context:
                 logits = model(batch).reshape(-1)[:count]
             result[indices.numpy()] = logits.float().cpu().numpy()
@@ -220,6 +221,11 @@ def run_training(args):
     torch.backends.cudnn.benchmark = device.type == "cuda"
     amp_dtype = torch.bfloat16 if device.type == "cuda" and torch.cuda.is_bf16_supported() else torch.float16
     manifest_path = output / "manifest.csv.gz"
+    if args.manifest_from and not manifest_path.exists():
+        source = Path(args.manifest_from).resolve()
+        for name in ("manifest.csv.gz", "integrity_report.json", "data_summary.json", "actor_folds.json"):
+            if (source / name).exists():
+                (output / name).write_bytes((source / name).read_bytes())
     if not manifest_path.exists():
         prepare_manifest(output, seed=args.seed)
     integrity_path = output / "integrity_report.json"
@@ -232,6 +238,20 @@ def run_training(args):
     assert_disjoint_splits(manifest)
     partitions = {split: manifest[manifest["split"] == split].reset_index(drop=True)
                   for split in ("train", "val", "calibration", "test", "historical_test")}
+    # Cross-dataset / cross-method protocols restrict everything used for
+    # fitting, checkpoint selection and calibration; test sets stay complete.
+    for split in ("train", "val", "calibration"):
+        part = partitions[split]
+        if args.train_datasets:
+            part = part[part["dataset"].isin(args.train_datasets)]
+        if args.exclude_train_methods:
+            # Crops whose FF++ method could not be verified may contain the held-out
+            # method, so a cross-method run drops them too.
+            held_out = set(args.exclude_train_methods) | {UNVERIFIED_METHOD}
+            part = part[~((part["label_binary"] == 1) & part["manipulation_method"].isin(held_out))]
+        if set(part["label_binary"].unique()) != {0, 1}:
+            raise ValueError(f"The {split} partition lacks a class after dataset/method restrictions.")
+        partitions[split] = part.reset_index(drop=True)
     frames = partitions["train"]
     weights = torch.from_numpy(balanced_sample_weights(frames, args.synthetic_probability))
     sampler = EpochSampler()
@@ -244,6 +264,8 @@ def run_training(args):
     configuration["initialization"] = "ImageNet-1K pretrained weights; no previous deepfake checkpoint"
     configuration["selection_metric"] = "macro average of per-dataset video ROC AUC on validation only"
     configuration["sampler_version"] = "class_dataset_video_balance_tempered_methods_v2"
+    configuration["train_datasets"] = sorted(args.train_datasets or [])
+    configuration["exclude_train_methods"] = sorted(args.exclude_train_methods or [])
     atomic_json(output / "run_config.json", configuration)
     print(json.dumps({"event": "starting", "config": configuration,
                       "partition_images": {key: len(value) for key, value in partitions.items()}}), flush=True)
@@ -265,8 +287,8 @@ def run_training(args):
         old = checkpoint["config"]
         for key in ("model", "batch_size", "samples_per_epoch", "epochs", "seed", "manifest_sha256",
                     "lr", "head_lr", "weight_decay", "synthetic_probability", "ema_decay", "label_smoothing",
-                    "sampler_version"):
-            if old[key] != configuration[key]:
+                    "sampler_version", "train_datasets", "exclude_train_methods"):
+            if old.get(key, [] if key in ("train_datasets", "exclude_train_methods") else None) != configuration[key]:
                 raise ValueError(f"Resume configuration changed: {key}")
         model.load_state_dict(checkpoint["model_state"])
         ema.load_state_dict(checkpoint["ema_state"])
@@ -389,7 +411,8 @@ def run_training(args):
         torch.cuda.empty_cache()
     calibration_frame = partitions["calibration"]
     calibration_loader = make_loader(CropDataset(calibration_frame), args.batch_size, args.workers)
-    calibration_logits = evaluate_logits(model, calibration_loader, calibration_frame, device, amp_dtype)
+    # FP32 like the final test scores, so the temperature fits the logits it is applied to.
+    calibration_logits = evaluate_logits(model, calibration_loader, calibration_frame, device, None)
     temperature = fit_temperature(calibration_frame["label_binary"], calibration_logits)
     best["temperature"] = temperature
     atomic_torch_save(best_path, best)
@@ -400,7 +423,8 @@ def run_training(args):
     for split in ("test", "historical_test"):
         frame = partitions[split]
         loader = make_loader(CropDataset(frame), args.batch_size, args.workers)
-        logits = evaluate_logits(model, loader, frame, device, amp_dtype)
+        # Final test scores in FP32: BF16 rounding can create ties that move AUC.
+        logits = evaluate_logits(model, loader, frame, device, None)
         evaluation[split] = summarize_evaluation(frame, logits, temperature)
         predictions = frame[["image_path", "source_video", "dataset", "label_binary"]].copy()
         predictions["logit"] = logits
@@ -413,7 +437,7 @@ def run_training(args):
         baseline, _ = load_checkpoint(args.baseline_checkpoint, device)
         frame = partitions["historical_test"]
         loader = make_loader(CropDataset(frame), args.batch_size, args.workers)
-        baseline_logits = evaluate_logits(baseline, loader, frame, device, amp_dtype)
+        baseline_logits = evaluate_logits(baseline, loader, frame, device, None)
         baseline_evaluation = summarize_evaluation(frame, baseline_logits,
                                                    getattr(baseline, "score_temperature", 1.0))
         del baseline, loader
@@ -454,6 +478,12 @@ def parse_args():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--skip-baseline", action="store_true")
     parser.add_argument("--baseline-checkpoint", default=str(DEFAULT_CHECKPOINT))
+    parser.add_argument("--manifest-from", default=None,
+                        help="Experiment folder whose verified manifest is copied before training.")
+    parser.add_argument("--train-datasets", nargs="*", default=None,
+                        help="Restrict train/val/calibration to these datasets (cross-dataset test).")
+    parser.add_argument("--exclude-train-methods", nargs="*", default=None,
+                        help="Remove these fake methods from train/val/calibration (cross-method test).")
     return parser.parse_args()
 
 

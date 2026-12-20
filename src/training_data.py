@@ -131,29 +131,95 @@ def balanced_sample_weights(dataframe, synthetic_probability=0.0):
     return weights / weights.sum()
 
 
+UNVERIFIED_METHOD = "unverified_overwritten_method"
+
+
+def recover_overwritten_methods(export, root=ROOT_DIR):
+    """Find which manipulation method's pixels survive in each overwritten crop.
+
+    Legacy exports named crops ``{dataset}_{label}_{video stem}``, so every FF++
+    method with the same stem wrote to the same file and the last write won.
+    Rows are stored in processing order, so the last row claiming a path names
+    the surviving pixels. File modification times independently confirm it:
+    methods were processed one after another, so each method occupies its own
+    time band (measured from paths that only one method ever claimed).
+    Returns the export reduced to one row per path plus a provenance report.
+    """
+    export = export.reset_index(drop=True).copy()
+    export["_row"] = np.arange(len(export))
+    claims = export.groupby("image_path", sort=False)["manipulation_method"].nunique()
+    ambiguous = set(claims.index[claims > 1])
+    survivors = export.sort_values("_row").drop_duplicates("image_path", keep="last").copy()
+    report = {"ambiguous_paths": len(ambiguous), "verified": 0, "unverified": 0, "verified_methods": {}}
+    if not ambiguous:
+        return survivors.drop(columns="_row"), report
+    unique_rows = survivors[~survivors["image_path"].isin(ambiguous)]
+    unique_rows = unique_rows[unique_rows["image_path"].isin(
+        export.loc[export["manipulation_method"].isin(
+            export.loc[export["image_path"].isin(ambiguous), "manipulation_method"].unique()), "image_path"])]
+
+    def mtime(path):
+        try:
+            return (root / path).stat().st_mtime
+        except OSError:
+            return np.nan
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        unique_times = np.array(list(pool.map(mtime, unique_rows["image_path"])))
+    bands = (pd.DataFrame({"method": unique_rows["manipulation_method"].to_numpy(), "time": unique_times})
+             .dropna().groupby("method")["time"].agg(["min", "max"]))
+    target = survivors["image_path"].isin(ambiguous)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        times = np.array(list(pool.map(mtime, survivors.loc[target, "image_path"])))
+    claimed = survivors.loc[target, "manipulation_method"].to_numpy()
+    verified = np.array([
+        method in bands.index and bands.at[method, "min"] <= value <= bands.at[method, "max"]
+        for method, value in zip(claimed, times)])
+    survivors.loc[target, "manipulation_method"] = np.where(verified, claimed, UNVERIFIED_METHOD)
+    report.update(verified=int(verified.sum()), unverified=int((~verified).sum()),
+                  verified_methods={key: int(value) for key, value in
+                                    pd.Series(claimed[verified]).value_counts().items()},
+                  method_time_bands={method: [float(row["min"]), float(row["max"])]
+                                     for method, row in bands.iterrows()})
+    return survivors.drop(columns="_row"), report
+
+
 def prepare_manifest(output_dir, metadata_paths=METADATA_PATHS, seed=42,
-                     train_frames_per_video=16, eval_frames_per_video=4):
+                     train_frames_per_video=16, eval_frames_per_video=4,
+                     detectors=("haar", "scrfd"), recover_provenance=False,
+                     exclude_methods=()):
+    """Build partitions. Folds are always assigned on the full legacy video set
+    so that filtered manifests keep exactly the same actor/video partitions."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     columns = ["image_path", "dataset", "label", "label_binary", "split",
                "source_video", "source_group", "manipulation_method"]
     sources = []
+    provenance_reports = {}
+    duplicate_rows = 0
     for path in metadata_paths:
-        frame = pd.read_csv(path, usecols=columns)
-        frame["detector"] = "scrfd" if "scrfd" in str(path) else "haar"
-        sources.append(frame)
+        export = pd.read_csv(path, usecols=columns)
+        detector = "scrfd" if "scrfd" in str(path) else "haar"
+        export["detector"] = detector
+        if not (export.groupby("image_path")["label_binary"].nunique() <= 1).all():
+            raise ValueError("Some image paths have conflicting real/fake labels.")
+        if recover_provenance:
+            before = len(export)
+            export, provenance_reports[detector] = recover_overwritten_methods(export)
+            duplicate_rows += before - len(export)
+        sources.append(export)
     frame = pd.concat(sources, ignore_index=True).rename(columns={"split": "original_split"})
     if not (frame["label_binary"] == (frame["label"] == "fake").astype(int)).all():
         raise ValueError("Inconsistent real/fake labels in metadata.")
-    input_count = len(frame)
+    input_count = len(frame) + duplicate_rows
     provenance = frame.groupby("image_path", sort=False).agg(
         label_count=("label_binary", "nunique"), method_count=("manipulation_method", "nunique"))
     if (provenance["label_count"] > 1).any():
         raise ValueError("Some image paths have conflicting real/fake labels.")
     ambiguous_paths = set(provenance.index[provenance["method_count"] > 1])
-    duplicate_rows = len(frame) - frame["image_path"].nunique()
+    duplicate_rows += len(frame) - frame["image_path"].nunique()
     frame = frame.drop_duplicates("image_path").copy()
-    frame.loc[frame["image_path"].isin(ambiguous_paths), "manipulation_method"] = "unverified_overwritten_method"
+    frame.loc[frame["image_path"].isin(ambiguous_paths), "manipulation_method"] = UNVERIFIED_METHOD
     # Video-level fake labels may include unrelated background faces. Use the
     # detector's first face consistently rather than labeling every face fake.
     face_index = frame["image_path"].str.extract(r"_face(\d+)\.", expand=False).astype(int)
@@ -161,9 +227,20 @@ def prepare_manifest(output_dir, metadata_paths=METADATA_PATHS, seed=42,
     frame = frame[face_index == 0].copy()
     frame["frame_index"] = frame["image_path"].str.extract(r"_f(\d+)_face", expand=False).astype(int)
     unique = frame[["source_video", "dataset"]].drop_duplicates().set_index("source_video")["dataset"].to_dict()
+    if recover_provenance:
+        # Recovery can change which method folder a surviving crop belongs to.
+        # Assign folds on the legacy first-claim video set so partitions match.
+        legacy = pd.concat([pd.read_csv(path, usecols=["source_video", "dataset"]) for path in metadata_paths])
+        unique = legacy.drop_duplicates("source_video").set_index("source_video")["dataset"].to_dict()
     folds, identities, actor_folds = assign_identity_folds(unique, seed)
     frame["split"] = frame["source_video"].map(folds)
     frame["identity_ids"] = frame["source_video"].map({key: "|".join(value) for key, value in identities.items()})
+    removed_by_filter = {}
+    keep = frame["detector"].isin(detectors)
+    removed_by_filter["other_detectors"] = int((~keep).sum())
+    excluded = frame["manipulation_method"].isin(set(exclude_methods))
+    removed_by_filter["excluded_methods"] = int((keep & excluded).sum())
+    frame = frame[keep & ~excluded].copy()
     historical = cap_frames(frame[frame["original_split"] == "test"], eval_frames_per_video)
     historical["split"] = "historical_test"
     cross_count = int((frame["split"] == "cross_identity").sum())
@@ -186,6 +263,9 @@ def prepare_manifest(output_dir, metadata_paths=METADATA_PATHS, seed=42,
     manifest.to_csv(path, index=False, compression={"method": "gzip", "compresslevel": 1})
     summary = {
         "seed": seed, "input_images": input_count, "selected_images": len(manifest),
+        "detectors": list(detectors), "excluded_methods": sorted(exclude_methods),
+        "rows_removed_by_detector_or_method_filter": removed_by_filter,
+        "provenance_recovery": provenance_reports if recover_provenance else None,
         "duplicate_image_path_rows_removed": int(duplicate_rows),
         "image_paths_with_ambiguous_method_provenance": len(ambiguous_paths),
         "discarded_nonprimary_faces": discarded_other_faces,

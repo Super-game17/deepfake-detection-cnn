@@ -1,15 +1,11 @@
-opencv-python
+# App (Streamlit Community Cloud installs this file). CPU inference only.
+# Training and data preparation: pip install -r requirements-train.txt
+numpy>=1.26,<2
+opencv-python-headless>=4.8,<4.12
+torch>=2.2
+torchvision>=0.17
+streamlit>=1.49
+matplotlib>=3.7
+Pillow>=10
 imageio-ffmpeg
-numpy<2
-pandas
-scikit-learn
-albumentations
-torch
-torchvision
-tensorboard
-streamlit
-Pillow
-grad-cam
-facenet-pytorch
-insightface
-onnxruntime
+grad-cam>=1.5

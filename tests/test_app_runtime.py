@@ -87,8 +87,8 @@ class AppRuntimeTests(unittest.TestCase):
                 batch = torch.randn(2, 3)
                 torch.testing.assert_close(restored(batch), original(batch))
                 self.assertEqual(architecture, "ensemble")
-                self.assertEqual(inference.INFERENCE_RUNTIME_VERSION, 2)
-                self.assertEqual(video.INFERENCE_RUNTIME_VERSION, 2)
+                self.assertEqual(inference.INFERENCE_RUNTIME_VERSION, 3)
+                self.assertEqual(video.INFERENCE_RUNTIME_VERSION, 3)
 
 
 if __name__ == "__main__":

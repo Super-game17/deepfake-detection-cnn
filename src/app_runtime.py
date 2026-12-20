@@ -6,6 +6,8 @@ from threading import RLock
 
 _runtime_lock = RLock()
 _inference_modules = (
+    "src.model_registry",
+    "src.prediction",
     "src.models",
     "src.model_utils",
     "src.inference",
@@ -13,7 +15,7 @@ _inference_modules = (
 )
 
 
-def ensure_inference_runtime(required_version=2):
+def ensure_inference_runtime(required_version=3):
     """Reload old project helpers in dependency order before binding app imports.
 
     Streamlit may rerun app.py while retaining imported Python modules. A newly

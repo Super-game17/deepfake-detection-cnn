@@ -1,0 +1,10 @@
+# Training, data preparation, evaluation and tests (GPU machine).
+-r requirements.txt
+pandas>=2.2
+scikit-learn>=1.6
+scipy>=1.11
+albumentations>=2.0
+tensorboard
+# Optional: SCRFD face detector used for the historical training crops.
+insightface
+onnxruntime-gpu

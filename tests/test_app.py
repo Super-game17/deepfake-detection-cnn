@@ -72,13 +72,39 @@ class AppTests(unittest.TestCase):
         self.assertFalse(self.app.exception)
         self.convert.assert_not_called()
 
-    def test_low_fake_score_does_not_claim_the_face_is_real(self):
+    def test_video_shows_each_tracked_person_and_decides_by_the_most_suspicious(self):
+        face = np.zeros((224, 224, 3), np.uint8)
+        people = [dict(id=1, label="Person 1", counts_for_verdict=True, frames=3, fake_probability=0.1, max_probability=0.2, times=[0, 1, 2],
+                       frame_indices=[0, 25, 50], scores=[0.1, 0.05, 0.15], best_crop=face, preview=face),
+                  dict(id=2, label="Person 2", counts_for_verdict=True, frames=3, fake_probability=0.9, max_probability=0.95, times=[0, 1, 2],
+                       frame_indices=[0, 25, 50], scores=[0.85, 0.9, 0.95], best_crop=face, preview=face)]
+        result = dict(fake_probability=0.9, frames=3, sampled_frames=3, total_frames=60, fps=25.0,
+                      people=people, decisive_person=2, best_crop=face, best_probability=0.95)
+        with patch("src.app.st.file_uploader", return_value=SimpleNamespace(name="clip.mp4", getvalue=lambda: b"video")), \
+             patch("src.app.analyze_video_frames", return_value=result):
+            self.app.radio[0].set_value("Video").run()
+            next(button for button in self.app.button if button.label == "Analyze video").click().run()
+        self.assertFalse(self.app.exception)
+        headers = [item.value for item in self.app.subheader]
+        self.assertIn("Person 2 (decides the verdict)", headers)
+        self.assertIn("Person 1", headers)
+        self.assertEqual(self.app.metric[0].value, "90.0%")
+        self.assertIn("Likely fake", [item.value for item in self.app.error])
+
+    def test_low_fake_score_is_likely_real_with_caveat(self):
         with patch("src.app.predict_faces", return_value=np.array([0.008])):
             self.analyze()
         self.assertEqual(self.app.metric[0].label, "Manipulation score")
-        self.assertEqual(len(self.app.success), 0)
-        self.assertIn("Authenticity unverified", [item.value for item in self.app.warning])
-        self.assertFalse(any("Prediction: REAL" in item.value for item in self.app.markdown))
+        self.assertIn("Likely real", [item.value for item in self.app.success])
+        self.assertTrue(any("not proof" in item.value for item in self.app.caption))
+
+    def test_uncertain_zone_comes_from_the_model(self):
+        model = torch.nn.Sequential(torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(), torch.nn.Linear(3, 1))
+        model.decision_thresholds = (0.2, 0.8)
+        self.classifier.return_value = model
+        with patch("src.app.predict_faces", return_value=np.array([0.3])):
+            self.analyze()
+        self.assertIn("Uncertain", [item.value for item in self.app.warning])
 
 
 if __name__ == "__main__":
