@@ -1,0 +1,22 @@
+{
+  "samples": 674,
+  "real": 333,
+  "fake": 341,
+  "accuracy": 0.6958456973293768,
+  "balanced_accuracy": 0.6943761943761944,
+  "real_recall": 0.5705705705705706,
+  "fake_recall": 0.8181818181818182,
+  "false_positives": 143,
+  "false_negatives": 62,
+  "confusion_matrix_real_fake": [
+    [
+      190,
+      143
+    ],
+    [
+      62,
+      279
+    ]
+  ],
+  "roc_auc": 0.7743124356027582
+}

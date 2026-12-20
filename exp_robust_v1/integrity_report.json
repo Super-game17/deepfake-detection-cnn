@@ -1,0 +1,16 @@
+{
+  "unique_files_decoded": 197996,
+  "unreadable_images": [],
+  "conflicting_pixel_label_rows_removed": 3176,
+  "exact_cross_partition_duplicate_rows_removed": 69,
+  "within_partition_duplicate_rows_removed": 1206,
+  "remaining_images": 194058,
+  "images_per_partition": {
+    "calibration": 787,
+    "historical_test": 13408,
+    "test": 2977,
+    "train": 175063,
+    "val": 1823
+  },
+  "manifest_sha256": "49199417ee4226737d20b4550d2c0fca1e8c07ce94bb44278b58cec510f2c145"
+}

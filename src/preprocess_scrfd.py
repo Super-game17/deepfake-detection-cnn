@@ -6,7 +6,7 @@ import pandas as pd
 import torch
 from insightface.app import FaceAnalysis
 
-from preprocess import collect_celeb_entries, collect_ff_entries, assign_splits
+from src.preprocess import collect_celeb_entries, collect_ff_entries, assign_splits, make_output_prefix
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -73,7 +73,7 @@ def process_dataset(extract=True):
     for index, entry in enumerate(entries, start=1):
         output_folder = OUTPUT_DIR / entry["split"] / entry["label"] / entry["dataset"]
         output_folder.mkdir(parents=True, exist_ok=True)
-        prefix = f"{entry['dataset']}_{entry['label']}_{entry['path'].stem}"
+        prefix = make_output_prefix(entry)
         images = (
             extract_faces_scrfd(entry["path"], output_folder, prefix, detector)
             if extract

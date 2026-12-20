@@ -1,0 +1,15 @@
+# Published-model comparison protocol
+
+Compare the authors' unmodified GenD CLIP-L/14 checkpoint with the active locally trained ensemble. The candidate was chosen from its published generalization research, after the movie face-swap failure became known. The supplied picture is consequently a regression example, not a blind test or evidence of general reliability. It will not be used for fitting, thresholds, calibration, selecting preprocessing, or selecting the app default.
+
+Source: [official GenD repository](https://github.com/yermandy/GenD), MIT, code revision `387a42266dd385fbe8f7626c5d3aa03eea3bfaab`. Weights: [authors' CLIP model](https://huggingface.co/yermandy/GenD_CLIP_L_14), revision `891ce014a0308386c4d7d25b3dcf436a22db5504`, SHA-256 `d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833`.
+
+The adapter strictly loads safetensors, keeps the published L2-normalized linear head, uses the corresponding OpenAI CLIP image processor, and produces a binary fake logit by subtracting the real-class logit. Real=0 and fake=1 were checked in the authors' dataset implementation. No remote Python model code runs, no unrelated text-encoder weights are fetched, and the running app never downloads weights during analysis.
+
+The published model trained on FaceForensics++; the project's FF++ splits therefore cannot establish independent performance for it and are excluded from acceptance. Compare on the existing Celeb-DF portions of the integrity-checked manifest. These benchmarks have already been inspected for previous models, and the authors published Celeb-DF results; this comparison is not a new blind replication.
+
+Before examining the supplied picture, compare two fixed preparation options on Celeb-DF validation only: stored crops with the published CLIP processor, and five-point alignment using the authors' 1.3-scale template. The latter uses local YuNet landmarks rather than the authors' RetinaFace detector; missing detections retain the original crop and are counted. Choose validation video AUC, then balanced accuracy, then prefer unaligned crops for exact ties. No score threshold adjustment or calibration fitting is planned.
+
+A candidate must achieve validation video AUC >=0.90, real and fake recall >=0.80, image balanced accuracy >=0.80, and lose no more than 0.02 video AUC against the active model. Only then inspect Celeb-DF strict and historical holdouts. Required there: real recall >=0.80, fake recall >=0.85, balanced accuracy >=0.80, and no more than a 0.03 fake-recall regression against the active model. Replacement as the app default additionally requires a balanced-accuracy improvement of at least 0.01 on the historical Celeb-DF comparison and no balanced-accuracy regression on the strict comparison. Otherwise keep it experimental.
+
+Report image and video results separately. Scores over several faces are not a probability that an entire image is authentic. Measure CPU/GPU latency with the actual candidate before offering an app mode, retaining a bounded fast path. Do not claim published results as this project's measured performance.

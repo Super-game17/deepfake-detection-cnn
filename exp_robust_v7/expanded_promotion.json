@@ -1,0 +1,27 @@
+{
+  "eligible": false,
+  "checks": {
+    "strict_test_video_auc_at_least_0_90": true,
+    "strict_test_balanced_accuracy_at_least_0_80": true,
+    "strict_test_real_recall_at_least_0_80": true,
+    "strict_test_fake_recall_at_least_0_85": true,
+    "historical_balanced_accuracy_improves_by_0_005": true,
+    "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+    "historical_fake_recall_decreases_by_no_more_than_0_03": true,
+    "original_promotion_checks": true,
+    "compared_with_previous_active_v3": true,
+    "celeb_df_real_recall_at_least_0_80": true,
+    "celeb_df_fake_recall_at_least_0_85": true,
+    "celeb_df_strict_balanced_accuracy_nonregression": true,
+    "faceforensics_real_recall_at_least_0_80": true,
+    "faceforensics_fake_recall_at_least_0_85": false,
+    "faceforensics_strict_balanced_accuracy_nonregression": true,
+    "deepguard_inswapper_real_recall_at_least_0_80": true,
+    "deepguard_inswapper_fake_recall_at_least_0_85": true,
+    "new_photo_group_holdout_balanced_accuracy_at_least_0_85": true
+  },
+  "reasons": [
+    "faceforensics_fake_recall_at_least_0_85"
+  ],
+  "note": "Legacy benchmarks were reused. New source-photo groups do not establish unseen-person or unseen-generator accuracy."
+}

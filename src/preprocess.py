@@ -162,12 +162,17 @@ def extract_faces(video_path, output_folder, prefix):
     return saved
 
 
+def make_output_prefix(entry):
+    method = re.sub(r"[^A-Za-z0-9_-]+", "_", entry.get("manipulation_method", "unknown"))
+    return f"{entry['dataset']}_{entry['label']}_{method}_{entry['path'].stem}"
+
+
 def build_metadata(entries, extract):
     rows = []
     for index, entry in enumerate(entries, start=1):
         output_folder = PROCESSED_DIR / entry["split"] / entry["label"] / entry["dataset"]
         output_folder.mkdir(parents=True, exist_ok=True)
-        prefix = f"{entry['dataset']}_{entry['label']}_{entry['path'].stem}"
+        prefix = make_output_prefix(entry)
         images = extract_faces(entry["path"], output_folder, prefix) if extract else []
         if extract and not images:
             print(f"[AVERTISSEMENT] Aucun visage extrait: {entry['path']}")

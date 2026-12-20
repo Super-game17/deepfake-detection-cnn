@@ -1,0 +1,14 @@
+{
+  "image_first_seconds": 0.5088500000128988,
+  "image_cached_seconds": 0.155712300009327,
+  "image_scores_left_to_right": [
+    0.10721839964389801,
+    0.22974471747875214
+  ],
+  "heatmap_generated": true,
+  "comparison_seconds": 0.3261482999951113,
+  "comparison_face_changed_fraction": 0.1783695652173913,
+  "comparison_cached_result_survives_rerun": true,
+  "original_side_change_invalidates_result": true,
+  "active_checkpoint_sha256": "066eac693165212038844b3fd0fa9afecf76c7fefbdc3536b443b058f5fc79c5"
+}

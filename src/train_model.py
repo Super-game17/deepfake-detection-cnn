@@ -16,35 +16,13 @@ from torch import nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.tensorboard import SummaryWriter
-from torchvision import models
 
 from src.dataset import create_dataloaders
+from src.models import build_model
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_METADATA_PATH = ROOT_DIR / "data" / "processed" / "metadata.csv"
 DEFAULT_BEST_MODEL_PATH = ROOT_DIR / "best_model.pth"
-
-
-def build_model(model_name: str, pretrained: bool = True, num_classes: int = 1) -> nn.Module:
-    """Construit l'architecture demandee et remplace la couche finale.
-
-    Binary Classification: Real vs Fake -> sortie scalaire (logits) et BCEWithLogitsLoss.
-    """
-    if model_name.lower() == "resnet50":
-        weights = models.ResNet50_Weights.DEFAULT if pretrained else None
-        model = models.resnet50(weights=weights)
-        in_features = model.fc.in_features
-        model.fc = nn.Linear(in_features, num_classes)
-        return model
-
-    if model_name.lower() == "convnext_tiny":
-        weights = models.ConvNeXt_Tiny_Weights.DEFAULT if pretrained else None
-        model = models.convnext_tiny(weights=weights)
-        in_features = model.classifier[2].in_features
-        model.classifier[2] = nn.Linear(in_features, num_classes)
-        return model
-
-    raise ValueError(f"Architecture inconnue: {model_name}. Choisir 'resnet50' ou 'convnext_tiny'.")
 
 
 def set_seed(seed: int = 42) -> None:
@@ -226,6 +204,10 @@ def train_and_evaluate(
             save_best_state(model, best_state_path, best_metrics, model_name)
             print(f"Nouveau meilleur modele sauvegarde: {best_state_path}")
 
+    best_checkpoint = torch.load(best_state_path, map_location=device)
+    model.load_state_dict(best_checkpoint["state_dict"])
+    best_metrics = best_checkpoint["metrics"]
+
     # Evaluation finale sur le test set avec les meilleurs poids
     final_test_loss, final_test_metrics = evaluate_model(model, test_loader, device, criterion)
 
@@ -247,6 +229,8 @@ def train_and_evaluate(
 
     summary = {
         "model": model_name,
+        "metadata_path": str(Path(metadata_path).resolve()),
+        "test_samples": len(test_loader.dataset),
         "best_auc": best_auc,
         "best_model_path": str(best_state_path),
         "test_metrics": test_metrics,

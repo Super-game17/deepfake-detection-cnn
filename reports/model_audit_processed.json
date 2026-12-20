@@ -1,0 +1,1878 @@
+{
+  "model": "convnext_tiny",
+  "checkpoint": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\exp_convnext\\best_model.pth",
+  "checkpoint_sha256": "ca1af5b703f416a047c2917a439fc5bd775091f1fb855b60e6328780919cc15a",
+  "metadata": "C:\\Users\\JEANJ\\Documents\\GitHub\\deepfake-detection-cnn\\data\\processed\\metadata.csv",
+  "split": "val",
+  "seed": 42,
+  "sampling": "One randomly selected frame per video; up to per_bucket videos per dataset/class.",
+  "per_bucket": 64,
+  "label_mapping": {
+    "real": 0,
+    "fake": 1
+  },
+  "shared_source_groups_between_splits": {
+    "train/val": 0,
+    "train/test": 42,
+    "val/test": 5
+  },
+  "missing_images": [],
+  "metrics": {
+    "all": {
+      "samples": 255,
+      "real": 127,
+      "fake": 128,
+      "accuracy": 0.8470588235294118,
+      "balanced_accuracy": 0.8466412401574803,
+      "real_recall": 0.7401574803149606,
+      "fake_recall": 0.953125,
+      "false_positives": 33,
+      "false_negatives": 6,
+      "confusion_matrix_real_fake": [
+        [
+          94,
+          33
+        ],
+        [
+          6,
+          122
+        ]
+      ]
+    },
+    "celeb_df": {
+      "samples": 127,
+      "real": 63,
+      "fake": 64,
+      "accuracy": 0.8976377952755905,
+      "balanced_accuracy": 0.8969494047619048,
+      "real_recall": 0.8095238095238095,
+      "fake_recall": 0.984375,
+      "false_positives": 12,
+      "false_negatives": 1,
+      "confusion_matrix_real_fake": [
+        [
+          51,
+          12
+        ],
+        [
+          1,
+          63
+        ]
+      ]
+    },
+    "faceforensics": {
+      "samples": 128,
+      "real": 64,
+      "fake": 64,
+      "accuracy": 0.796875,
+      "balanced_accuracy": 0.796875,
+      "real_recall": 0.671875,
+      "fake_recall": 0.921875,
+      "false_positives": 21,
+      "false_negatives": 5,
+      "confusion_matrix_real_fake": [
+        [
+          43,
+          21
+        ],
+        [
+          5,
+          59
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "This is a small, balanced crop audit, not full-dataset evaluation or probability calibration.",
+    "Different videos may share an identity. Shared groups are reported explicitly.",
+    "Results do not establish accuracy on unseen manipulation methods or end-to-end face detection.",
+    "No threshold, weight, or score is adjusted using this audit."
+  ],
+  "samples": [
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0005_f120_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0005.mp4",
+      "label_binary": 0,
+      "fake_score": 0.000191704006283544
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00219_f465_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00219.mp4",
+      "label_binary": 0,
+      "fake_score": 0.2139725685119629
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00290_f120_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00290.mp4",
+      "label_binary": 0,
+      "fake_score": 0.07526636123657227
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0003_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0003.mp4",
+      "label_binary": 0,
+      "fake_score": 0.10068680346012115
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0007_f375_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0007.mp4",
+      "label_binary": 0,
+      "fake_score": 0.005493797827512026
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id33_0003_f300_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id33_0003.mp4",
+      "label_binary": 0,
+      "fake_score": 0.21148735284805298
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0006_f315_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0006.mp4",
+      "label_binary": 0,
+      "fake_score": 0.00019797759887296706
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id33_0006_f150_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id33_0006.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8451064825057983
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00019_f75_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00019.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0007518455968238413
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0004_f120_face2.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0004.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9909404516220093
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0001_f285_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0001.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9604576230049133
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00196_f15_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00196.mp4",
+      "label_binary": 0,
+      "fake_score": 0.008044408634305
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00195_f150_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00195.mp4",
+      "label_binary": 0,
+      "fake_score": 0.020290005952119827
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0002_f270_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0002.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0003031730593647808
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0000_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0000.mp4",
+      "label_binary": 0,
+      "fake_score": 0.03327415511012077
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id27_0006_f195_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id27_0006.mp4",
+      "label_binary": 0,
+      "fake_score": 0.3866807818412781
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id33_0007_f435_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id33_0007.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0055268374271690845
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id27_0000_f255_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id27_0000.mp4",
+      "label_binary": 0,
+      "fake_score": 0.012231074273586273
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0008_f195_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0008.mp4",
+      "label_binary": 0,
+      "fake_score": 0.005682985298335552
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00182_f225_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00182.mp4",
+      "label_binary": 0,
+      "fake_score": 0.00022473199351225048
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id2_0007_f360_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id2_0007.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0003645294054877013
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00126_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00126.mp4",
+      "label_binary": 0,
+      "fake_score": 0.02047329768538475
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00080_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00080.mp4",
+      "label_binary": 0,
+      "fake_score": 0.003345158649608493
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id27_0001_f105_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id27_0001.mp4",
+      "label_binary": 0,
+      "fake_score": 0.004035418387502432
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00074_f420_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00074.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0005548832705244422
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0008_f255_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0008.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9986571073532104
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00152_f630_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00152.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0007761273300275207
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0009_f240_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0009.mp4",
+      "label_binary": 0,
+      "fake_score": 0.025378674268722534
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id2_0005_f255_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id2_0005.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0018152185948565602
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0009_f315_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0009.mp4",
+      "label_binary": 0,
+      "fake_score": 0.00015262608940247446
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id33_0001_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id33_0001.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9610771536827087
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id27_0007_f270_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id27_0007.mp4",
+      "label_binary": 0,
+      "fake_score": 0.009230496361851692
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00203_f165_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00203.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0007778829312883317
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id2_0000_f135_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id2_0000.mp4",
+      "label_binary": 0,
+      "fake_score": 0.06308110058307648
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0001_f255_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0001.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0027469911146909
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00237_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00237.mp4",
+      "label_binary": 0,
+      "fake_score": 0.09186884760856628
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00029_f270_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00029.mp4",
+      "label_binary": 0,
+      "fake_score": 0.003039721865206957
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0006_f165_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0006.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9986715316772461
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id33_0009_f390_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id33_0009.mp4",
+      "label_binary": 0,
+      "fake_score": 0.000377177755581215
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0000_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0000.mp4",
+      "label_binary": 0,
+      "fake_score": 0.10540205240249634
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00087_f450_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00087.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8963136076927185
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00097_f300_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00097.mp4",
+      "label_binary": 0,
+      "fake_score": 0.009999767877161503
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id2_0006_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id2_0006.mp4",
+      "label_binary": 0,
+      "fake_score": 0.15296369791030884
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00136_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00136.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8572759628295898
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id27_0003_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id27_0003.mp4",
+      "label_binary": 0,
+      "fake_score": 0.19296595454216003
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00134_f15_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00134.mp4",
+      "label_binary": 0,
+      "fake_score": 0.001089716563001275
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id2_0009_f90_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id2_0009.mp4",
+      "label_binary": 0,
+      "fake_score": 0.00842156633734703
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00084_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00084.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0018614871660247445
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id33_0000_f75_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id33_0000.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0003939121088478714
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id27_0004_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id27_0004.mp4",
+      "label_binary": 0,
+      "fake_score": 0.004556325729936361
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00110_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00110.mp4",
+      "label_binary": 0,
+      "fake_score": 0.7806652784347534
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00215_f210_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00215.mp4",
+      "label_binary": 0,
+      "fake_score": 0.00488442275673151
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id27_0002_f75_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id27_0002.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9990589022636414
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00079_f315_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00079.mp4",
+      "label_binary": 0,
+      "fake_score": 0.024060986936092377
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00055_f90_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00055.mp4",
+      "label_binary": 0,
+      "fake_score": 0.00123964948579669
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00151_f300_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00151.mp4",
+      "label_binary": 0,
+      "fake_score": 0.04241807013750076
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00124_f90_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00124.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0016839138697832823
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0003_f150_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0003.mp4",
+      "label_binary": 0,
+      "fake_score": 0.08238361775875092
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id6_0004_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id6_0004.mp4",
+      "label_binary": 0,
+      "fake_score": 0.17845717072486877
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00114_f75_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00114.mp4",
+      "label_binary": 0,
+      "fake_score": 0.995919942855835
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_00241_f405_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\YouTube-real\\00241.mp4",
+      "label_binary": 0,
+      "fake_score": 0.17891918122768402
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id33_0004_f210_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id33_0004.mp4",
+      "label_binary": 0,
+      "fake_score": 0.055070847272872925
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\celeb_df\\celeb_df_real_id38_0007_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-real\\id38_0007.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8338098526000977
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id24_0001_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id24_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999474287033081
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id6_0007_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id6_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999529123306274
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id31_0001_f105_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id31_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8481385111808777
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id23_0002_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id23_0002.mp4",
+      "label_binary": 1,
+      "fake_score": 0.30514413118362427
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id37_0005_f30_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id37_0005.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999594688415527
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id9_0007_f375_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id9_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999580383300781
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id21_0005_f255_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id21_0005.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999563694000244
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id23_0003_f360_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id23_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999597072601318
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id17_0000_f480_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id17_0000.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999618530273438
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id20_0009_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id20_0009.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9996154308319092
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id21_0008_f360_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id21_0008.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9994924068450928
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id30_0007_f15_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id30_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9950287938117981
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id28_0003_f105_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id28_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8752437829971313
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id23_0004_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id23_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999345541000366
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id26_0005_f240_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id26_0005.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999556541442871
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id29_0001_f120_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id29_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999626874923706
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id3_0009_f270_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id3_0009.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999544620513916
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id17_0008_f315_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id17_0008.mp4",
+      "label_binary": 1,
+      "fake_score": 0.999955415725708
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id16_0003_f105_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id16_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999589920043945
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id9_0009_f240_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id9_0009.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999551773071289
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id31_0003_f405_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id31_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8302783966064453
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id33_0006_f30_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id33_0006.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8709064722061157
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id37_0001_f270_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id37_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999250173568726
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id1_0003_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id1_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999456405639648
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id20_0001_f15_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id20_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999572038650513
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id0_0002_f495_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id0_0002.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999575614929199
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id17_0001_f120_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id17_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999536275863647
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id2_0001_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id2_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999614953994751
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id28_0007_f285_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id28_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999492168426514
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id21_0009_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id21_0009.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9998927116394043
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id6_0006_f255_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id6_0006.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999520778656006
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id31_0004_f225_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id31_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.999954104423523
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id23_0000_f405_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id23_0000.mp4",
+      "label_binary": 1,
+      "fake_score": 0.833105206489563
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id31_0008_f345_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id31_0008.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999525547027588
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id23_0007_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id23_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999537467956543
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id1_0006_f285_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id1_0006.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999547004699707
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id0_0005_f90_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id0_0005.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999550580978394
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id24_0003_f105_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id24_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8752437829971313
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id3_0008_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id3_0008.mp4",
+      "label_binary": 1,
+      "fake_score": 0.999953031539917
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id2_0002_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id2_0002.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999589920043945
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id20_0003_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id20_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8018328547477722
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id34_0002_f225_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id34_0002.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999580383300781
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id21_0005_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id21_0005.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999220371246338
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id37_0006_f150_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id37_0006.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999634027481079
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id21_0003_f150_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id21_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999163150787354
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id33_0004_f375_face1.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id33_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999591112136841
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id17_0004_f75_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id17_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999547004699707
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id2_0009_f0_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id2_0009.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999568462371826
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id0_0007_f105_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id0_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999597072601318
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id4_0006_f60_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id4_0006.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999587535858154
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id34_0001_f345_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id34_0001.mp4",
+      "label_binary": 1,
+      "fake_score": 0.5715346336364746
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id21_0007_f450_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id21_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999325275421143
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id27_id28_0007_f135_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id27_id28_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999524354934692
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id35_0003_f240_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id35_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9997479319572449
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id6_id1_0004_f420_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id6_id1_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999606609344482
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id0_0009_f300_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id0_0009.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999489784240723
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id38_0009_f360_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id38_0009.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999494552612305
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id31_0007_f30_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id31_0007.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999552965164185
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id38_id29_0002_f210_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id38_id29_0002.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999583959579468
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id26_0004_f300_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id26_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999581575393677
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id3_0004_f45_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id3_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999575614929199
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id33_id21_0004_f15_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id33_id21_0004.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999616146087646
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id20_0006_f210_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id20_0006.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999480247497559
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\celeb_df\\celeb_df_fake_id2_id20_0003_f255_face0.jpg",
+      "dataset": "celeb_df",
+      "source_video": "Celeb-DF-v2\\Celeb-synthesis\\id2_id20_0003.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999595880508423
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_691_f180_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\691.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9827147126197815
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_321_f270_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\321.mp4",
+      "label_binary": 0,
+      "fake_score": 0.33892858028411865
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_751_f270_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\751.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0005320035852491856
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_427_f195_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\427.mp4",
+      "label_binary": 0,
+      "fake_score": 0.000491905608214438
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_482_f270_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\482.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9981926083564758
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_009_f510_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\009.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9975783228874207
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_276_f285_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\276.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0018181914929300547
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_022_f150_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\022.mp4",
+      "label_binary": 0,
+      "fake_score": 0.85688716173172
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_117_f15_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\117.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9191522598266602
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_098_f150_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\098.mp4",
+      "label_binary": 0,
+      "fake_score": 0.06840366870164871
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_953_f300_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\953.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9690319299697876
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_693_f75_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\693.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8878646492958069
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_167_f150_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\167.mp4",
+      "label_binary": 0,
+      "fake_score": 0.005442814901471138
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_478_f375_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\478.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0011773041915148497
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_890_f225_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\890.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9985281229019165
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_949_f120_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\949.mp4",
+      "label_binary": 0,
+      "fake_score": 0.008691440336406231
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_278_f300_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\278.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9047373533248901
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_930_f375_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\930.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8274593949317932
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_710_f210_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\710.mp4",
+      "label_binary": 0,
+      "fake_score": 0.009694179520010948
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_242_f60_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\242.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0004590028547681868
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_900_f165_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\900.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0016389770898967981
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_589_f375_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\589.mp4",
+      "label_binary": 0,
+      "fake_score": 0.03433773294091225
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_924_f300_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\924.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0038401714991778135
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_713_f255_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\713.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8077273368835449
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_316_f330_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\316.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0010911636054515839
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_579_f345_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\579.mp4",
+      "label_binary": 0,
+      "fake_score": 0.1101296991109848
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_765_f225_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\765.mp4",
+      "label_binary": 0,
+      "fake_score": 0.012201274745166302
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_067_f105_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\067.mp4",
+      "label_binary": 0,
+      "fake_score": 0.08895464241504669
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_254_f405_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\254.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0015399636467918754
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_235_f90_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\235.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9773998856544495
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_603_f30_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\603.mp4",
+      "label_binary": 0,
+      "fake_score": 0.13529281318187714
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_447_f240_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\447.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9990814924240112
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_241_f195_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\241.mp4",
+      "label_binary": 0,
+      "fake_score": 0.16530059278011322
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_789_f0_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\789.mp4",
+      "label_binary": 0,
+      "fake_score": 0.05379755422472954
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_014_f30_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\014.mp4",
+      "label_binary": 0,
+      "fake_score": 0.7940523624420166
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_689_f45_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\689.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0007842873455956578
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_576_f345_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\576.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9997174143791199
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_870_f30_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\870.mp4",
+      "label_binary": 0,
+      "fake_score": 0.004453619942069054
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_901_f435_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\901.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8635501265525818
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_211_f210_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\211.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9871484637260437
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_987_f525_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\987.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0015559270977973938
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_000_f270_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\000.mp4",
+      "label_binary": 0,
+      "fake_score": 0.052193786948919296
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_147_f30_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\147.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0006543266936205328
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_437_f390_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\437.mp4",
+      "label_binary": 0,
+      "fake_score": 0.4727098047733307
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_153_f705_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\153.mp4",
+      "label_binary": 0,
+      "fake_score": 0.030825885012745857
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_182_f60_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\182.mp4",
+      "label_binary": 0,
+      "fake_score": 0.11987427622079849
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_329_f345_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\329.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8715742230415344
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_735_f60_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\735.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0010848204838111997
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_319_f570_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\319.mp4",
+      "label_binary": 0,
+      "fake_score": 0.3663777709007263
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_391_f360_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\391.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0024032886140048504
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_970_f330_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\970.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0013948638224974275
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_700_f0_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\700.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0014526615850627422
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_591_f270_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\591.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0007128779543563724
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_080_f450_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\080.mp4",
+      "label_binary": 0,
+      "fake_score": 0.9931841492652893
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_214_f135_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\214.mp4",
+      "label_binary": 0,
+      "fake_score": 0.7331854701042175
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_931_f285_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\931.mp4",
+      "label_binary": 0,
+      "fake_score": 0.021526679396629333
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_731_f0_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\731.mp4",
+      "label_binary": 0,
+      "fake_score": 0.8108516335487366
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_460_f480_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\460.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0005920067778788507
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_928_f90_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\928.mp4",
+      "label_binary": 0,
+      "fake_score": 0.002914200536906719
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_528_f165_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\528.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0008138085249811411
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_793_f360_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\793.mp4",
+      "label_binary": 0,
+      "fake_score": 0.06385128945112228
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_544_f285_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\544.mp4",
+      "label_binary": 0,
+      "fake_score": 0.0021792983170598745
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_619_f150_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\619.mp4",
+      "label_binary": 0,
+      "fake_score": 0.004356152843683958
+    },
+    {
+      "image_path": "data\\processed\\val\\real\\faceforensics\\faceforensics_real_330_f345_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\original\\330.mp4",
+      "label_binary": 0,
+      "fake_score": 0.013791135512292385
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_302_323_f120_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\302_323.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9997983574867249
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_100_077_f0_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\100_077.mp4",
+      "label_binary": 1,
+      "fake_score": 0.5792807340621948
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_700_813_f120_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\700_813.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9989326596260071
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_03_07__talking_against_wall__PWXXULHR_f795_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\03_07__talking_against_wall__PWXXULHR.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999279975891113
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_691_732_f90_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\691_732.mp4",
+      "label_binary": 1,
+      "fake_score": 0.6394358277320862
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_848_894_f90_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\848_894.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9998458623886108
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_489_022_f0_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\489_022.mp4",
+      "label_binary": 1,
+      "fake_score": 0.010047434829175472
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_936_931_f0_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\936_931.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999454021453857
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_788_710_f525_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\788_710.mp4",
+      "label_binary": 1,
+      "fake_score": 0.998611569404602
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_278_306_f285_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\278_306.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9815078377723694
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_930_763_f270_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\930_763.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999483823776245
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_218_239_f180_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\218_239.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9638432264328003
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_217_117_f45_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\217_117.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999089241027832
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_278_306_f420_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\278_306.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9989776611328125
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_678_460_f210_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\678_460.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999485015869141
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_974_953_f315_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\974_953.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9713519215583801
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_160_928_f285_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\160_928.mp4",
+      "label_binary": 1,
+      "fake_score": 0.14566923677921295
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_691_732_f15_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\691_732.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9990255832672119
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_217_117_f405_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\217_117.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9604330062866211
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_526_436_f675_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\526_436.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9527769088745117
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_523_541_f180_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\523_541.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999573230743408
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_02_06__exit_phone_room__HZAXM70B_f150_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\02_06__exit_phone_room__HZAXM70B.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999386072158813
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_15_14__exit_phone_room__RNHLLKSQ_f315_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\15_14__exit_phone_room__RNHLLKSQ.mp4",
+      "label_binary": 1,
+      "fake_score": 0.999943733215332
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_369_316_f525_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\369_316.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9998629093170166
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_008_990_f45_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\008_990.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9934796094894409
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_776_676_f15_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\776_676.mp4",
+      "label_binary": 1,
+      "fake_score": 0.7145488858222961
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_519_515_f315_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\519_515.mp4",
+      "label_binary": 1,
+      "fake_score": 0.0024337382055819035
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_07_09__walk_down_hall_angry__N9CWME71_f435_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\07_09__walk_down_hall_angry__N9CWME71.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999359846115112
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_478_506_f315_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\478_506.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9975711703300476
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_436_526_f480_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\436_526.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999163150787354
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_242_182_f60_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\242_182.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9944543242454529
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_773_652_f330_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\773_652.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999384880065918
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_605_591_f405_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\605_591.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9982672929763794
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_117_217_f0_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\117_217.mp4",
+      "label_binary": 1,
+      "fake_score": 0.997886598110199
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_03_06__podium_speech_happy__83ABVHC3_f390_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\03_06__podium_speech_happy__83ABVHC3.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999397993087769
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_741_731_f330_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\741_731.mp4",
+      "label_binary": 1,
+      "fake_score": 0.999264657497406
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_391_406_f345_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\391_406.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9906792044639587
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_970_973_f315_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\970_973.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999176263809204
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_06_26__talking_angry_couch__L5BVR5L9_f780_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\06_26__talking_angry_couch__L5BVR5L9.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999212026596069
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_022_489_f60_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\022_489.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8412481546401978
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_741_731_f120_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\741_731.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9987204074859619
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_994_986_f165_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\994_986.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999517202377319
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_422_695_f75_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\422_695.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8156230449676514
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_923_023_f450_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\923_023.mp4",
+      "label_binary": 1,
+      "fake_score": 0.0006758364615961909
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_930_763_f180_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\930_763.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9413980841636658
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_753_789_f465_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceSwap\\753_789.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999212026596069
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_03_07__walking_down_indoor_hall_disgust__PWXXULHR_f705_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\03_07__walking_down_indoor_hall_disgust__PWXXULHR.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9248729944229126
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_417_496_f1215_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\417_496.mp4",
+      "label_binary": 1,
+      "fake_score": 0.999716579914093
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_022_489_f75_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\022_489.mp4",
+      "label_binary": 1,
+      "fake_score": 0.7946102023124695
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_752_751_f60_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\752_751.mp4",
+      "label_binary": 1,
+      "fake_score": 0.00027886402676813304
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_773_652_f450_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\773_652.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999545812606812
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_489_022_f240_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\FaceShifter\\489_022.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9996155500411987
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_417_496_f840_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\417_496.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8165076971054077
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_198_106_f210_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\198_106.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9736196994781494
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_18_06__walking_down_street_outside_angry__MVXBDKGB_f0_face2.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\DeepFakeDetection\\18_06__walking_down_street_outside_angry__MVXBDKGB.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8606868982315063
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_460_678_f15_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\460_678.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9732145071029663
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_990_008_f105_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\990_008.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9998787641525269
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_427_637_f15_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\427_637.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8821412920951843
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_367_371_f120_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\367_371.mp4",
+      "label_binary": 1,
+      "fake_score": 0.7825080752372742
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_926_900_f45_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\926_900.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999308586120605
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_106_198_f300_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\106_198.mp4",
+      "label_binary": 1,
+      "fake_score": 0.999933123588562
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_217_117_f660_face1.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Deepfakes\\217_117.mp4",
+      "label_binary": 1,
+      "fake_score": 0.9999275207519531
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_160_928_f210_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\NeuralTextures\\160_928.mp4",
+      "label_binary": 1,
+      "fake_score": 0.6060165166854858
+    },
+    {
+      "image_path": "data\\processed\\val\\fake\\faceforensics\\faceforensics_fake_731_741_f180_face0.jpg",
+      "dataset": "faceforensics",
+      "source_video": "FaceForensics++_C23\\Face2Face\\731_741.mp4",
+      "label_binary": 1,
+      "fake_score": 0.8068942427635193
+    }
+  ]
+}

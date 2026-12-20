@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "input_images": 970675,
+  "selected_images": 198509,
+  "duplicate_image_path_rows_removed": 274221,
+  "image_paths_with_ambiguous_method_provenance": 83510,
+  "discarded_nonprimary_faces": 116563,
+  "cross_identity_images_excluded_from_strict_partitions": 133128,
+  "historical_test_images_reserved_from_training_and_selection": 71471,
+  "images_per_partition_dataset_label": {
+    "calibration/celeb_df/0": 152,
+    "calibration/celeb_df/1": 64,
+    "calibration/faceforensics/0": 232,
+    "calibration/faceforensics/1": 349,
+    "historical_test/celeb_df/0": 2128,
+    "historical_test/celeb_df/1": 9064,
+    "historical_test/faceforensics/0": 692,
+    "historical_test/faceforensics/1": 2030,
+    "test/celeb_df/0": 721,
+    "test/celeb_df/1": 272,
+    "test/faceforensics/0": 800,
+    "test/faceforensics/1": 1190,
+    "train/celeb_df/0": 15419,
+    "train/celeb_df/1": 94995,
+    "train/faceforensics/0": 23368,
+    "train/faceforensics/1": 45200,
+    "val/celeb_df/0": 424,
+    "val/celeb_df/1": 168,
+    "val/faceforensics/0": 488,
+    "val/faceforensics/1": 753
+  },
+  "videos_per_partition": {
+    "calibration": 101,
+    "historical_test": 1754,
+    "test": 384,
+    "train": 5822,
+    "val": 235
+  },
+  "identity_assignment_counts": {
+    "train": 1109,
+    "val": 139,
+    "test": 139
+  },
+  "protocol": [
+    "Clean ImageNet initialization is required; historical deepfake weights have prior exposure.",
+    "Recognized source and target actor IDs do not overlap training/strict validation/test folds.",
+    "FF++ paired videos are assigned together using connected components.",
+    "Cross-fold Celeb-DF/DFD actor pairs are excluded from strict partitions.",
+    "All historical test videos are excluded from training, model selection, and calibration.",
+    "Validation and calibration use separate videos, but may share held-out actors.",
+    "YouTube real clips have no verified actor identities; they are separated by video IDs only.",
+    "Historical test overlaps strict test; it is a comparison protocol, not an independent dataset.",
+    "Stored frame labels inherit video labels; face-level labels have not been manually verified.",
+    "Legacy export filename collisions made some method labels unreliable; these are marked unverified."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "file": "Deepfake-Sample.jpg",
+  "fake_scores": {
+    "previous": [
+      0.3226081132888794,
+      0.007596801035106182
+    ],
+    "retrained": [
+      0.10721839964389801,
+      0.22974471747875214
+    ]
+  },
+  "used_for_training_or_selection": false,
+  "user_reports_manipulation": true,
+  "known_miss": true,
+  "note": "One user-provided comparison is not a generalization benchmark."
+}

@@ -1,0 +1,201 @@
+{
+  "manifest_sha256": "49199417ee4226737d20b4550d2c0fca1e8c07ce94bb44278b58cec510f2c145",
+  "provenance": {
+    "model": "yermandy/GenD_CLIP_L_14",
+    "revision": "891ce014a0308386c4d7d25b3dcf436a22db5504",
+    "code_revision": "387a42266dd385fbe8f7626c5d3aa03eea3bfaab",
+    "clip_revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "weight_sha256": "d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833",
+    "weight_bytes": 1215928160,
+    "class_to_idx": {
+      "real": 0,
+      "fake": 1
+    },
+    "source": "https://github.com/yermandy/GenD",
+    "license": "MIT",
+    "purpose": "Candidate comparison, not automatic deployment"
+  },
+  "protocol": "reports/gend-comparison-plan.md",
+  "evaluated_dataset": "celeb_df",
+  "threshold": 0.5,
+  "calibration_fitted": false,
+  "candidate_preprocessing": {
+    "stored": {
+      "metrics": {
+        "image": {
+          "samples": 582,
+          "real": 418,
+          "fake": 164,
+          "accuracy": 0.6752577319587629,
+          "balanced_accuracy": 0.7461343213910608,
+          "real_recall": 0.583732057416268,
+          "fake_recall": 0.9085365853658537,
+          "false_positives": 174,
+          "false_negatives": 15,
+          "confusion_matrix_real_fake": [
+            [
+              244,
+              174
+            ],
+            [
+              15,
+              149
+            ]
+          ],
+          "roc_auc": 0.8667216127902906
+        },
+        "video": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.7297297297297297,
+          "balanced_accuracy": 0.7969451931716083,
+          "real_recall": 0.6415094339622641,
+          "fake_recall": 0.9523809523809523,
+          "false_positives": 19,
+          "false_negatives": 1,
+          "confusion_matrix_real_fake": [
+            [
+              34,
+              19
+            ],
+            [
+              1,
+              20
+            ]
+          ],
+          "roc_auc": 0.9200359389038635
+        }
+      },
+      "alignment_fallbacks": 0,
+      "elapsed_seconds": 3.4210000000020955
+    },
+    "aligned": {
+      "metrics": {
+        "image": {
+          "samples": 582,
+          "real": 418,
+          "fake": 164,
+          "accuracy": 0.47079037800687284,
+          "balanced_accuracy": 0.6223159061734158,
+          "real_recall": 0.2751196172248804,
+          "fake_recall": 0.9695121951219512,
+          "false_positives": 303,
+          "false_negatives": 5,
+          "confusion_matrix_real_fake": [
+            [
+              115,
+              303
+            ],
+            [
+              5,
+              159
+            ]
+          ],
+          "roc_auc": 0.8656129653401796
+        },
+        "video": {
+          "samples": 74,
+          "real": 53,
+          "fake": 21,
+          "accuracy": 0.43243243243243246,
+          "balanced_accuracy": 0.6037735849056604,
+          "real_recall": 0.20754716981132076,
+          "fake_recall": 1.0,
+          "false_positives": 42,
+          "false_negatives": 0,
+          "confusion_matrix_real_fake": [
+            [
+              11,
+              42
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "roc_auc": 0.9128481581311769
+        }
+      },
+      "alignment_fallbacks": 18,
+      "elapsed_seconds": 4.75
+    }
+  },
+  "baseline_validation": {
+    "image": {
+      "samples": 582,
+      "real": 418,
+      "fake": 164,
+      "accuracy": 0.9209621993127147,
+      "balanced_accuracy": 0.9357130353600187,
+      "real_recall": 0.9019138755980861,
+      "fake_recall": 0.9695121951219512,
+      "false_positives": 41,
+      "false_negatives": 5,
+      "confusion_matrix_real_fake": [
+        [
+          377,
+          41
+        ],
+        [
+          5,
+          159
+        ]
+      ],
+      "roc_auc": 0.9906931964056482
+    },
+    "video": {
+      "samples": 74,
+      "real": 53,
+      "fake": 21,
+      "accuracy": 0.9594594594594594,
+      "balanced_accuracy": 0.9716981132075472,
+      "real_recall": 0.9433962264150944,
+      "fake_recall": 1.0,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "confusion_matrix_real_fake": [
+        [
+          50,
+          3
+        ],
+        [
+          0,
+          21
+        ]
+      ],
+      "roc_auc": 1.0
+    }
+  },
+  "selected_preprocessing": "stored",
+  "validation_checks": {
+    "video_auc": true,
+    "real_recall": false,
+    "fake_recall": true,
+    "balanced_accuracy": false,
+    "image_balanced_accuracy": false,
+    "auc_regression": false
+  },
+  "validation_passed": false,
+  "eligible_for_default": false,
+  "regression_example": {
+    "path": "C:\\Users\\JEANJ\\Downloads\\Deepfake-Sample.jpg",
+    "user_labels": [
+      0,
+      1
+    ],
+    "scores": [
+      0.2568320035934448,
+      0.3517562747001648
+    ],
+    "correct_at_0_5": false,
+    "not_used_for_fitting_or_acceptance": true
+  },
+  "limitations": [
+    "Existing benchmark reused; not a blind independent replication.",
+    "GenD training used FF++; this comparison excludes the project's FF++ portion.",
+    "Current stored crops differ from the authors' raw-video preprocessing.",
+    "Aligned option uses YuNet rather than the authors' RetinaFace detector.",
+    "Movie example is known beforehand and cannot establish general accuracy."
+  ]
+}

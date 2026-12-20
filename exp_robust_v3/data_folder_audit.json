@@ -1,0 +1,17 @@
+{
+  "root": "data",
+  "reason": "User identified this directory as the available original or backup dataset after retraining.",
+  "extensions": {
+    ".jpg": 696454,
+    ".csv": 2
+  },
+  "files_per_top_directory": {
+    "processed": 381805,
+    "processed_scrfd": 314651
+  },
+  "metadata": [
+    "data/processed/metadata.csv",
+    "data/processed_scrfd/metadata_scrfd.csv"
+  ],
+  "finding": "These are the same processed exports already used for retraining. No original videos, archives, or separate backup crops were found under this directory. Overwritten crops cannot be recovered from this folder."
+}

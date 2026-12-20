@@ -1,0 +1,54 @@
+{
+  "dataset": "Sowaiba01/Deepfake",
+  "source_revision": "d8b189507fc026b3e0c794a06c318cb13d0c8743",
+  "source_manifest_sha256": "49199417ee4226737d20b4550d2c0fca1e8c07ce94bb44278b58cec510f2c145",
+  "manifest_sha256": "32f47e608db0605c1104866732c7030daadfc9fff710bcb70f0e8eef745d98d8",
+  "metadata_pairs": 5352,
+  "published_card_pairs": 5426,
+  "excluded_unlinked_images": 148,
+  "accepted_pairs": 5349,
+  "rejected_pairs": [
+    {
+      "pair_id": 824,
+      "reason": "unchanged_crop_conflicting_labels"
+    },
+    {
+      "pair_id": 1214,
+      "reason": "unchanged_crop_conflicting_labels"
+    },
+    {
+      "pair_id": 4287,
+      "reason": "unchanged_crop_conflicting_labels"
+    }
+  ],
+  "duplicate_public_rows_removed": 53,
+  "public_images_per_split": {
+    "calibration": 395,
+    "test": 1093,
+    "train": 8483,
+    "val": 674
+  },
+  "combined_images_per_split": {
+    "calibration": 1182,
+    "historical_test": 13408,
+    "test": 4070,
+    "train": 183546,
+    "val": 2497
+  },
+  "public_group_counts": {
+    "calibration": 188,
+    "test": 527,
+    "train": 4087,
+    "val": 321
+  },
+  "protocol": [
+    "Original protected partitions remain unchanged.",
+    "Verify every linked original file against the publisher's LFS SHA-256.",
+    "Apply the same reference-original YuNet box and JPEG quality to each real/fake pair.",
+    "Keep connected source-photo/target-photo IDs and exact pixel duplicates together.",
+    "Photo IDs are not verified person identities; unseen-person performance is not established for the new corpus.",
+    "Public labels inherit the author's generation metadata and are not all manually verified.",
+    "No supplied movie comparison image is included in training, selection, or calibration.",
+    "Public-photo identities may overlap legacy holdout people; person-level disjointness across combined corpora is not established."
+  ]
+}

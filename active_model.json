@@ -1,0 +1,22 @@
+{
+  "checkpoint": "exp_robust_v3/best_model.pth",
+  "sha256": "066eac693165212038844b3fd0fa9afecf76c7fefbdc3536b443b058f5fc79c5",
+  "model_name": "ensemble",
+  "experiment": "exp_robust_v3",
+  "promoted_at": "2026-10-31T18:24:22.189824+00:00",
+  "assessment": {
+    "eligible": true,
+    "checks": {
+      "strict_test_video_auc_at_least_0_90": true,
+      "strict_test_balanced_accuracy_at_least_0_80": true,
+      "strict_test_real_recall_at_least_0_80": true,
+      "strict_test_fake_recall_at_least_0_85": true,
+      "historical_balanced_accuracy_improves_by_0_005": true,
+      "historical_macro_auc_decreases_by_no_more_than_0_02": true,
+      "historical_fake_recall_decreases_by_no_more_than_0_03": true
+    },
+    "reasons": [],
+    "note": "These are promotion checks for this experiment, not a guarantee for unseen deepfakes.",
+    "updated_at": "2026-10-31T18:24:22.189824+00:00"
+  }
+}

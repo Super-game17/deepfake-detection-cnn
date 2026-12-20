@@ -13,6 +13,11 @@ processed_data/
 *.pth
 *.pt
 *.onnx
+*.safetensors
+*.safetensors.part
+assets/gend_clip/download-progress.json
+assets/gend_clip/.cache/
+!assets/yunet/face_detection_yunet_2023mar.onnx
 checkpoints/
 
 # Environnements virtuels & Python
@@ -22,3 +27,20 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+logs/*.log
+*.pth.tmp
+exp_robust_*/manifest*.csv.gz
+exp_robust_*/*predictions.csv.gz
+exp_robust_*/status.json
+exp_robust_*/*.log
+exp_robust_*/process.json
+exp_robust_*/pilot_sampler/
+exp_robust_smoke/
+exp_gend_*/*predictions.csv.gz
+exp_gend_*/status.json
+exp_gend_*/*.log
+!reports/robust-training-curves.png
+!reports/expanded-training-curves.png
+
+# Local agent/tool state
+.omc/

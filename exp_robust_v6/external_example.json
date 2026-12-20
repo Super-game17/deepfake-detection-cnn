@@ -1,0 +1,70 @@
+{
+  "image_sha256": "7a4ed35863bd2998c43589576f42c9e90d82b781c72b8d8e308fd74d10e371a3",
+  "user_labels": [
+    "original",
+    "manipulated"
+  ],
+  "known_regression_not_blind_test": true,
+  "models": {
+    "Previous active ensemble": {
+      "scores": [
+        0.10721839964389801,
+        0.22974471747875214
+      ],
+      "app_labels": [
+        "Authenticity unverified",
+        "Authenticity unverified"
+      ],
+      "binary_pair_correct": false,
+      "app_flags_manipulated_second": false
+    },
+    "ConvNeXt-Tiny": {
+      "scores": [
+        0.08588866144418716,
+        0.14764556288719177
+      ],
+      "app_labels": [
+        "Authenticity unverified",
+        "Authenticity unverified"
+      ],
+      "binary_pair_correct": false,
+      "app_flags_manipulated_second": false
+    },
+    "ResNet-50": {
+      "scores": [
+        0.6542799472808838,
+        0.19066214561462402
+      ],
+      "app_labels": [
+        "Manipulation suspected",
+        "Authenticity unverified"
+      ],
+      "binary_pair_correct": false,
+      "app_flags_manipulated_second": false
+    },
+    "Validation-selected fusion": {
+      "scores": [
+        0.37008431553840637,
+        0.1691538542509079
+      ],
+      "app_labels": [
+        "Authenticity unverified",
+        "Authenticity unverified"
+      ],
+      "binary_pair_correct": false,
+      "app_flags_manipulated_second": false
+    },
+    "Previous and new models combined": {
+      "scores": [
+        0.37008431553840637,
+        0.1691538542509079
+      ],
+      "app_labels": [
+        "Authenticity unverified",
+        "Authenticity unverified"
+      ],
+      "binary_pair_correct": false,
+      "app_flags_manipulated_second": false
+    }
+  }
+}
